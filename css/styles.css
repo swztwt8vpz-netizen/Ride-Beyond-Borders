@@ -1401,3 +1401,10 @@ a:hover { color: var(--coral); }
     transform: none;
   }
 }
+
+/* ---------- Komoot link ---------- */
+
+.route-komoot-wrap {
+  margin-top: var(--space-md);
+  text-align: center;
+}

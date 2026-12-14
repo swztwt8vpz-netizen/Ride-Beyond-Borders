@@ -12,6 +12,11 @@
   var LANG = document.documentElement.lang === "de" ? "de" : "en";
   var PATH_PREFIX = LANG === "de" ? "../" : "";
 
+  var komootLink = document.querySelector(".route-komoot");
+  if (komootLink && (komootLink.getAttribute("href") || "").indexOf("komoot.com") === -1) {
+    komootLink.style.display = "none";
+  }
+
   var T = {
     en: {
       checkpoint: "Checkpoint",
@@ -244,23 +249,25 @@
     var bounds = L.latLngBounds(POINTS.map(function (p) { return [p.lat, p.lng]; }));
     map.fitBounds(bounds, { padding: [42, 42] });
 
-    var line = L.polyline(
+    var baseLine = L.polyline(
       POINTS.map(function (p) { return [p.lat, p.lng]; }),
       {
         className: "route-line-live",
         color: "#FF633E",
-        weight: 4,
-        opacity: 0.95,
+        weight: 3,
+        opacity: 0.5,
         lineCap: "round",
         lineJoin: "round"
       }
     ).addTo(map);
 
-    var underLine = L.polyline(
-      POINTS.map(function (p) { return [p.lat, p.lng]; }),
-      { color: "#202020", weight: 7, opacity: 0.25, lineCap: "round", lineJoin: "round" }
-    ).addTo(map);
-    underLine.bringToBack();
+    /* Traveled trail: solid glowing coral, grows behind the rider. */
+    var trailGlow = L.polyline([], {
+      color: "#FF633E", weight: 12, opacity: 0.22, lineCap: "round", lineJoin: "round"
+    }).addTo(map);
+    var trail = L.polyline([], {
+      color: "#FF633E", weight: 5, opacity: 0.95, lineCap: "round", lineJoin: "round"
+    }).addTo(map);
 
     POINTS.forEach(function (p) {
       var roleClass = p.role === "start" ? " is-start" : p.role === "finish" ? " is-finish" : "";
@@ -322,24 +329,42 @@
       totalLen += len;
     }
 
-    function pointAt(t) {
+    function segmentAt(t) {
       var target = t * totalLen;
       var acc = 0;
       for (var j = 0; j < segLens.length; j++) {
         if (target <= acc + segLens[j] || j === segLens.length - 1) {
           var local = segLens[j] ? (target - acc) / segLens[j] : 0;
           local = Math.max(0, Math.min(1, local));
-          return {
-            lat: POINTS[j].lat + (POINTS[j + 1].lat - POINTS[j].lat) * local,
-            lng: POINTS[j].lng + (POINTS[j + 1].lng - POINTS[j].lng) * local
-          };
+          return { j: j, local: local };
         }
         acc += segLens[j];
       }
-      return { lat: POINTS[0].lat, lng: POINTS[0].lng };
+      return { j: 0, local: 0 };
     }
 
-    var LOOP_SECONDS = 48;
+    function pointAt(t) {
+      var seg = segmentAt(t);
+      return {
+        lat: POINTS[seg.j].lat + (POINTS[seg.j + 1].lat - POINTS[seg.j].lat) * seg.local,
+        lng: POINTS[seg.j].lng + (POINTS[seg.j + 1].lng - POINTS[seg.j].lng) * seg.local
+      };
+    }
+
+    function trailLatLngs(t) {
+      var seg = segmentAt(t);
+      var pts = [];
+      for (var m = 0; m <= seg.j; m++) {
+        pts.push([POINTS[m].lat, POINTS[m].lng]);
+      }
+      pts.push([
+        POINTS[seg.j].lat + (POINTS[seg.j + 1].lat - POINTS[seg.j].lat) * seg.local,
+        POINTS[seg.j].lng + (POINTS[seg.j + 1].lng - POINTS[seg.j].lng) * seg.local
+      ]);
+      return pts;
+    }
+
+    var LOOP_SECONDS = 20;
     var inView = false;
     var progress = 0;
     var lastTs = null;
@@ -364,6 +389,9 @@
       progress = (progress + dt / LOOP_SECONDS) % 1;
       var pos = pointAt(progress);
       rider.setLatLng([pos.lat, pos.lng]);
+      var tLatLngs = trailLatLngs(progress);
+      trail.setLatLngs(tLatLngs);
+      trailGlow.setLatLngs(tLatLngs);
     }
     requestAnimationFrame(tick);
 
