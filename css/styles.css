@@ -835,6 +835,75 @@ a:hover { color: var(--coral); }
   margin-top: var(--space-sm);
 }
 
+/* Embedded Brevo form (sib-*) restyled to match the site */
+
+.newsletter__sib {
+  margin-top: var(--space-md);
+  text-align: left;
+}
+
+.newsletter__sib .sib-container {
+  max-width: 100%;
+  background-color: transparent;
+  border: none;
+}
+
+.newsletter__sib .sib-form-message-panel {
+  max-width: 100%;
+  margin-inline: auto;
+  border-radius: var(--radius);
+}
+
+.newsletter__sib .entry__field input {
+  width: 100%;
+  font: inherit;
+  color: var(--cream);
+  background: rgba(242, 238, 232, 0.07);
+  border: 1px solid rgba(242, 238, 232, 0.22);
+  border-radius: 999px;
+  padding: 0.85rem 1.3rem;
+}
+
+.newsletter__sib .entry__field input::placeholder {
+  color: var(--muted-light);
+}
+
+.newsletter__sib .entry__field input:focus {
+  outline: 2px solid var(--coral);
+  border-color: var(--coral);
+}
+
+.newsletter__sib .entry__specification {
+  color: var(--muted-light);
+  margin-top: 0.35rem;
+}
+
+.newsletter__sib .sib-optin__text p {
+  color: var(--muted-light);
+}
+
+.newsletter__sib .sib-optin .checkbox_tick_positive {
+  color: var(--coral);
+}
+
+.newsletter__sib .btn {
+  margin-top: 0.4rem;
+}
+
+.newsletter__sib .sib-form__declaration p {
+  color: var(--muted-light);
+  font-size: 0.8rem;
+}
+
+.newsletter__sib .sib-form__declaration a {
+  color: var(--muted-light);
+  text-decoration: underline;
+}
+
+.newsletter__sib .sib-form__declaration a:hover {
+  color: var(--coral);
+}
+
 @media (max-width: 560px) {
   .newsletter__form {
     flex-direction: column;
