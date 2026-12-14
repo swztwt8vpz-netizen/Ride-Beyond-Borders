@@ -57,20 +57,22 @@ rider lists, GPX downloads, newsletter integration (replace the placeholder form
 
 ## Newsletter (Brevo)
 
-The homepage has a bilingual newsletter section ("Don't miss the start." /
-"Verpasse nicht den Start."). It ships as a **placeholder** — it shows a friendly
-notice on submit and collects nothing. To go live:
+The site has two live Brevo subscription forms (same Brevo form, wired per page):
 
-1. Create a free Brevo account and a list (e.g. "Newsletter — Ride Beyond Borders").
-2. In Brevo: **Contacts → Settings → Subscription forms** — create a form with an
-   email field and **double opt-in** enabled.
-3. Copy the **embed code** Brevo generates. It contains a `<form action="https://
-   <your-id>.sibforms.com/serve/...">` plus hidden inputs.
-4. In `index.html` and `de/index.html`, replace the placeholder form's `action="#"`
-   and `data-placeholder-form` with the Brevo values, and insert Brevo's hidden
-   inputs into the form. Keep the visible markup (input `name="EMAIL"` + button) —
-   only wire the action/hidden fields. If Brevo's embed needs extra markup (captcha),
-   add it inside the `.newsletter__form` container and adapt `css/styles.css`.
+- Homepage: inside the blue "Join the Journey" section
+- Registration page: in the "Register your interest" / "Interesse anmelden" section
+
+The embedded markup is **kept byte-identical to what Brevo generates** (only button
+label, placeholder texts, message panels and captcha language are localised) — Brevo's
+`sib-` JavaScript depends on its exact DOM, so do not restructure it. All visual
+adaptation happens in `css/styles.css` under `/* Embedded Brevo form (sib-*) */`,
+overriding Brevo's inline styles with `!important`.
+
+To change form content (fields, texts, list, captcha): edit the form in Brevo and
+re-copy the fresh embed code into all four pages (`index.html`, `de/index.html`,
+`register.html`, `de/register.html`), then re-apply only the localisation tweaks above.
+The Turnstile site key in the embed is bound to the hostnames configured in your
+Cloudflare Turnstile widget (currently `swztwt8vpz-netizen.github.io`).
 
 ## Local preview
 
