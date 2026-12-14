@@ -501,6 +501,18 @@ a:hover { color: var(--coral); }
   font-size: 1.1rem;
 }
 
+.tba {
+  display: inline-block;
+  margin: var(--space-sm) 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coral);
+  border: 1px solid var(--coral);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+}
+
 /* ---------- Route map ---------- */
 
 .route-layout {
