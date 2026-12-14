@@ -141,6 +141,18 @@ a:hover { color: var(--coral); }
 .section--dark .lede,
 .section--blue .lede { color: var(--muted-light); }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -773,6 +785,61 @@ a:hover { color: var(--coral); }
   padding: 0 0.2rem 1.3rem;
   margin: 0;
   max-width: 60rem;
+}
+
+/* ---------- Newsletter ---------- */
+
+.newsletter__inner {
+  max-width: 660px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.newsletter__inner h2 { margin-bottom: var(--space-sm); }
+
+.newsletter__inner .lede { margin-inline: auto; }
+
+.newsletter__form {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: var(--space-md) auto 0;
+  max-width: 500px;
+}
+
+.newsletter__form input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--cream);
+  background: rgba(242, 238, 232, 0.07);
+  border: 1px solid rgba(242, 238, 232, 0.22);
+  border-radius: 999px;
+  padding: 0.85rem 1.3rem;
+}
+
+.newsletter__form input::placeholder {
+  color: var(--muted-light);
+}
+
+.newsletter__form input:focus {
+  outline: 2px solid var(--coral);
+  border-color: var(--coral);
+}
+
+.newsletter__form .btn { flex-shrink: 0; }
+
+.newsletter__note {
+  font-size: 0.85rem;
+  color: var(--muted-light);
+  margin-top: var(--space-sm);
+}
+
+@media (max-width: 560px) {
+  .newsletter__form {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
 /* ---------- Join / CTA ---------- */

@@ -55,6 +55,23 @@ The structure leaves room for: live GPS tracking (embed or link from the map pan
 rider lists, GPX downloads, newsletter integration (replace the placeholder form in
 `register.html`) and finisher archives.
 
+## Newsletter (Brevo)
+
+The homepage has a bilingual newsletter section ("Don't miss the start." /
+"Verpasse nicht den Start."). It ships as a **placeholder** — it shows a friendly
+notice on submit and collects nothing. To go live:
+
+1. Create a free Brevo account and a list (e.g. "Newsletter — Ride Beyond Borders").
+2. In Brevo: **Contacts → Settings → Subscription forms** — create a form with an
+   email field and **double opt-in** enabled.
+3. Copy the **embed code** Brevo generates. It contains a `<form action="https://
+   <your-id>.sibforms.com/serve/...">` plus hidden inputs.
+4. In `index.html` and `de/index.html`, replace the placeholder form's `action="#"`
+   and `data-placeholder-form` with the Brevo values, and insert Brevo's hidden
+   inputs into the form. Keep the visible markup (input `name="EMAIL"` + button) —
+   only wire the action/hidden fields. If Brevo's embed needs extra markup (captcha),
+   add it inside the `.newsletter__form` container and adapt `css/styles.css`.
+
 ## Local preview
 
 Open `index.html` directly in a browser, or serve the folder:
