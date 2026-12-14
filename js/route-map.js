@@ -365,36 +365,76 @@
       return pts;
     }
 
-    var LOOP_SECONDS = 20;
-    var inView = false;
-    var progress = 0;
+    /* Self-drawing route: the trail draws itself once, pausing
+       briefly at every checkpoint, with the rider dot at the tip. */
+    var SEGMENT_SECONDS = 1.6;
+    var PAUSE_SECONDS = 0.9;
+    var timeline = [];
+    var accLen = 0;
+    var tCursor = 0;
+    for (var j = 0; j < segLens.length; j++) {
+      timeline.push({ type: "move", j: j, acc: accLen, start: tCursor, end: tCursor + SEGMENT_SECONDS });
+      tCursor += SEGMENT_SECONDS;
+      accLen += segLens[j];
+      timeline.push({ type: "pause", j: j, acc: accLen, start: tCursor, end: tCursor + PAUSE_SECONDS });
+      tCursor += PAUSE_SECONDS;
+    }
+    var DRAW_TOTAL = tCursor;
+
+    var started = false;
+    var done = false;
+    var drawT = 0;
     var lastTs = null;
+
+    function applyProgress(lenTarget) {
+      var t = lenTarget / totalLen;
+      var pos = pointAt(t);
+      rider.setLatLng([pos.lat, pos.lng]);
+      var tLatLngs = trailLatLngs(t);
+      trail.setLatLngs(tLatLngs);
+      trailGlow.setLatLngs(tLatLngs);
+    }
+
+    function drawState(ts) {
+      requestAnimationFrame(drawState);
+      if (done || !started) { lastTs = null; return; }
+      if (!inView || document.hidden) { lastTs = null; return; }
+      if (lastTs === null) { lastTs = ts; return; }
+      var dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      drawT += dt;
+
+      for (var i = 0; i < timeline.length; i++) {
+        var ph = timeline[i];
+        if (drawT >= ph.start && drawT < ph.end) {
+          if (ph.type === "move") {
+            var local = (drawT - ph.start) / (ph.end - ph.start);
+            applyProgress(ph.acc + local * segLens[ph.j]);
+          } else {
+            applyProgress(ph.acc);
+          }
+          return;
+        }
+      }
+      applyProgress(totalLen);
+      done = true;
+    }
+    requestAnimationFrame(drawState);
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           inView = entry.isIntersecting;
-          if (inView) lastTs = null;
+          if (inView && !started) {
+            started = true;
+            drawT = -0.4;
+          }
         });
-      }, { threshold: 0.05 }).observe(mapHost);
+      }, { threshold: 0.25 }).observe(mapHost);
     } else {
+      started = true;
       inView = true;
     }
-
-    function tick(ts) {
-      requestAnimationFrame(tick);
-      if (!inView || document.hidden) { lastTs = null; return; }
-      if (lastTs === null) { lastTs = ts; return; }
-      var dt = (ts - lastTs) / 1000;
-      lastTs = ts;
-      progress = (progress + dt / LOOP_SECONDS) % 1;
-      var pos = pointAt(progress);
-      rider.setLatLng([pos.lat, pos.lng]);
-      var tLatLngs = trailLatLngs(progress);
-      trail.setLatLngs(tLatLngs);
-      trailGlow.setLatLngs(tLatLngs);
-    }
-    requestAnimationFrame(tick);
 
     if (panel) activate(POINTS[0]);
   }

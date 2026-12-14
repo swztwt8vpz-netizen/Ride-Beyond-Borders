@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&family=Gochi+Hand&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap");
 
 /* ============================================================
    RIDE BEYOND BORDERS — Ultra-Cycling Challenge
@@ -17,8 +17,8 @@
   --muted: rgba(32, 32, 32, 0.62);
   --muted-light: rgba(242, 238, 232, 0.85);
 
-  --font-display: "Shantell Sans", "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-hand: "Gochi Hand", "Shantell Sans", cursive;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-hand: "Cormorant Garamond", Georgia, serif;
   --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
 
   --space-xs: 0.5rem;
@@ -608,6 +608,7 @@ a:hover { color: var(--coral); }
 
 .rbb-label {
   font-family: var(--font-hand);
+  font-style: italic;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -743,6 +744,7 @@ a:hover { color: var(--coral); }
 
 .profile-label {
   font-family: var(--font-hand);
+  font-style: italic;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.08em;
