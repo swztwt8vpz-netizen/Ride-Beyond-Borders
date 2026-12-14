@@ -36,9 +36,18 @@ assets/             Placeholder imagery (clearly labelled, swap with real photos
 
 ## Adding a language (e.g. German)
 
-The site is English-only for now. Cleanest path later: duplicate the HTML files into a
-`/de/` folder, translate, and add a language switcher in the nav. Route checkpoint
-names/subtitles live in `js/route-map.js` and can be duplicated per language.
+The site is **bilingual EN/DE**:
+
+- English lives in the repo root, German in `/de/` (`index.html`, `rider-manual.html`,
+  `register.html`).
+- The `EN | DE` switch in the navigation cross-links the equivalent pages with relative
+  URLs, so it works on any static host (including GitHub Pages project URLs).
+- Checkpoint names, subtitles, texts, countries and UI labels of the interactive map and
+  gallery are bilingual in `js/route-map.js` (`name`, `subtitle`, `text`, `country` take
+  `{ en, de }` objects; UI labels live in the `I18N` block). The page's `lang` attribute
+  decides which language renders — new languages need an `I18N` entry and per-language
+  strings only.
+- Route checkpoint labels on the map (SVG) follow the page language automatically.
 
 ## Planned extensions
 
