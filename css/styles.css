@@ -835,120 +835,107 @@ a:hover { color: var(--coral); }
   margin-top: var(--space-sm);
 }
 
-/* Embedded Brevo form (sib-*) restyled to match the site */
+/* Embedded Brevo form (sib-*) restyled to match the site.
+   Brevo's generated inline styles are overridden with !important
+   so the markup can stay byte-identical to what Brevo generates. */
 
-.newsletter__sib {
-  margin-top: var(--space-md);
-  text-align: left;
+.brevo-embed {
+  max-width: 560px;
+  margin: var(--space-md) auto 0;
 }
 
-.newsletter__sib .sib-container {
-  max-width: 100%;
-  background-color: transparent;
-  border: none;
+.brevo-embed .sib-form {
+  background: transparent !important;
+  padding: 0 !important;
 }
 
-.newsletter__sib .sib-form-message-panel {
-  max-width: 100%;
-  margin-inline: auto;
-  border-radius: var(--radius);
+.brevo-embed .sib-container {
+  max-width: 100% !important;
+  background: rgba(242, 238, 232, 0.06) !important;
+  border: 1px solid rgba(242, 238, 232, 0.22) !important;
+  border-radius: var(--radius) !important;
+  padding: 1.5rem 1.25rem !important;
 }
 
-.newsletter__sib .entry__field input {
-  width: 100%;
-  font: inherit;
-  color: var(--cream);
-  background: rgba(242, 238, 232, 0.07);
-  border: 1px solid rgba(242, 238, 232, 0.22);
-  border-radius: 999px;
-  padding: 0.85rem 1.3rem;
+.brevo-embed .sib-form-message-panel {
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  border-radius: var(--radius) !important;
 }
 
-.newsletter__sib .entry__field input::placeholder {
-  color: var(--muted-light);
-}
-
-.newsletter__sib .entry__field input:focus {
-  outline: 2px solid var(--coral);
-  border-color: var(--coral);
-}
-
-.newsletter__sib .entry__specification {
-  color: var(--muted-light);
-  margin-top: 0.35rem;
-}
-
-.newsletter__sib .sib-optin__text p {
-  color: var(--muted-light);
-}
-
-.newsletter__sib .sib-optin .checkbox_tick_positive {
-  color: var(--coral);
-}
-
-.newsletter__sib .btn {
-  margin-top: 0.4rem;
-}
-
-.newsletter__sib .sib-form__declaration p {
-  color: var(--muted-light);
-  font-size: 0.8rem;
-}
-
-.newsletter__sib .sib-form__declaration a {
-  color: var(--muted-light);
-  text-decoration: underline;
-}
-
-.newsletter__sib .sib-form__declaration a:hover {
-  color: var(--coral);
-}
-
-@media (max-width: 560px) {
-  .newsletter__form {
-    flex-direction: column;
-    align-items: stretch;
-  }
-}
-
-/* ---------- Join / CTA ---------- */
-
-.join {
-  position: relative;
-  text-align: center;
-  overflow: hidden;
-}
-
-.join::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 60% 70% at 50% 110%, rgba(255, 99, 62, 0.35), transparent 70%);
-  pointer-events: none;
-}
-
-.join .container { position: relative; }
-
-.join h2 { max-width: 22ch; margin-inline: auto; }
-
-.join .lede { margin-inline: auto; margin-bottom: var(--space-md); }
-
-.tba {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
+.brevo-embed .entry__label {
+  color: var(--cream) !important;
+  font-family: var(--font-display) !important;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--coral);
-  border: 1.5px dashed var(--coral);
-  border-radius: 999px;
-  padding: 0.35rem 0.9rem;
-  margin: 0.4rem 0;
 }
 
-.section--dark .tba,
-.section--blue .tba { color: #ffb1a0; border-color: #ffb1a0; }
+.brevo-embed .entry__field input {
+  background: rgba(242, 238, 232, 0.14) !important;
+  border: 1.5px solid rgba(242, 238, 232, 0.5) !important;
+  border-radius: 999px !important;
+  color: var(--cream) !important;
+  font: inherit !important;
+  padding: 0.9rem 1.3rem !important;
+}
+
+.brevo-embed .entry__field input::placeholder {
+  color: rgba(242, 238, 232, 0.75) !important;
+}
+
+.brevo-embed .entry__field input:focus {
+  border-color: var(--coral) !important;
+  outline: 2px solid var(--coral);
+}
+
+.brevo-embed .entry__error {
+  border-radius: 8px !important;
+  margin-top: 0.5rem !important;
+}
+
+.brevo-embed .entry__specification {
+  color: rgba(242, 238, 232, 0.8) !important;
+  margin-top: 0.4rem !important;
+}
+
+.brevo-embed .sib-optin span p {
+  color: rgba(242, 238, 232, 0.9) !important;
+  font-family: var(--font-body) !important;
+}
+
+.brevo-embed .sib-optin .checkbox_tick_positive {
+  color: var(--coral) !important;
+}
+
+.brevo-embed .sib-form-block__button {
+  background-color: var(--coral) !important;
+  border-radius: 999px !important;
+  font-family: var(--font-display) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s;
+  padding: 0.95rem 1.9rem !important;
+}
+
+.brevo-embed .sib-form-block__button:hover {
+  background-color: #e5512e !important;
+}
+
+.brevo-embed .sib-form__declaration p {
+  color: rgba(242, 238, 232, 0.7) !important;
+  text-align: left !important;
+}
+
+.brevo-embed .sib-form__declaration a {
+  color: rgba(242, 238, 232, 0.95) !important;
+  text-decoration: underline !important;
+}
+
+.brevo-embed .sib-form__declaration a:hover {
+  color: var(--coral) !important;
+}
 
 /* ---------- Page hero (subpages) ---------- */
 

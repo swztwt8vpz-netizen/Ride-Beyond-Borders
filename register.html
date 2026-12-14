@@ -9,6 +9,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
+  <style>
+    #sib-container input::placeholder { color: #c0ccda; }
+    #sib-container textarea::placeholder { color: #c0ccda; }
+  </style>
 </head>
 <body>
 
@@ -104,24 +109,105 @@
             No spam — just the moment the route goes live.
           </p>
         </div>
-        <form class="form-card" data-placeholder-form novalidate>
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-          <label for="experience">Ultra-cycling experience</label>
-          <select id="experience" name="experience">
-            <option>First ultra — I am in for the adventure</option>
-            <option>Some long-distance experience</option>
-            <option>Experienced ultrarandonneur / bikepacker</option>
-            <option>Finished (multiple) ultra races</option>
-          </select>
-          <button class="btn btn--primary" type="submit">Notify me</button>
-          <p class="form-note">
-            Placeholder form — no data is stored or sent yet. The live form will be connected
-            when registration opens, together with the privacy policy.
-          </p>
-        </form>
+        <div class="sib-form brevo-embed" style="text-align: center; background-color: #f2eee8;">
+  <div id="sib-form-container" class="sib-form-container">
+    <div id="error-message" role="alert" aria-atomic="true" class="sib-form-message-panel" style="font-size:16px; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px; max-width:540px;">
+      <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
+        <span class="sib-form-message-panel__inner-text">Something went sideways. Give it another try in a moment.</span>
+      </div>
+    </div>
+    <div></div>
+    <div id="success-message" role="status" aria-atomic="true" class="sib-form-message-panel" style="font-size:16px; color:#085229; background-color:#e7faf0; border-color:#13ce66; border-radius:3px; max-width:540px;">
+      <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
+        <span class="sib-form-message-panel__inner-text">Welcome aboard. One more step: check your inbox and confirm your subscription — then you're on the route with us.</span>
+      </div>
+    </div>
+    <div></div>
+    <div id="sib-container" class="sib-container--large sib-container--vertical" style="max-width:540px; text-align:center; background-color:rgba(255,255,255,1); border-width:1px; border-style:solid; border-color:#C0CCD9; border-radius:3px; direction:ltr">
+      <form id="sib-form" method="POST" action="https://4074dd75.sibforms.com/serve/MUIFAJgXUW30YrCL1XKh8DhSTdEByDMqvWM5palEKSkPKGeJJacAwflVBd5iZa4vRM7dZbamezDusvBhGD0HuaI0Lif3akfBbEw0D0-Z0U-KhcIGJNsu55fe7mU8-q2GqAV4vEAPg8hpsaXbv4rVLeQT2Ro_H4gr4GuSIaAVX9oPor8aYKZ2vuHFn8Z2OfWb1X6LcB3-uR1-LqYYLg==" data-type="subscription">
+
+        <div style="padding: 8px 0;">
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+                <label class="entry__label" style="font-weight: 700; color:#3c4858;" for="EMAIL" data-required="*">Enter your email address to subscribe</label>
+                <div class="entry__field">
+                  <input aria-describedby="sib-field-9fc6be45e7cd5ef25e4c186783f43182-3-help" class="input " type="text" id="EMAIL" name="EMAIL" autocomplete="email" value="" placeholder="Your email address" data-required="true" required />
+                </div>
+              </div>
+              <div id="sib-field-9fc6be45e7cd5ef25e4c186783f43182-3-error" class="entry__error entry__error--primary" style="color:#661d1d; background-color:#ffeded; border-color:#ff4949;"></div>
+              <div id="sib-field-9fc6be45e7cd5ef25e4c186783f43182-3-help" class="entry__specification" style="color:#8390A4;">
+                Please enter the email address you want to subscribe with, e.g. abc@xyz.com.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding: 8px 0;">
+          <div class="sib-optin sib-form-block" data-required="true">
+            <div class="form__entry entry_mcq">
+              <div class="form__label-row ">
+                <label class="entry__label" style="font-weight: 700; color:#3c4858;" for="OPT_IN" data-required="*">Opt-in</label>
+                <div class="entry__choice" style="">
+                  <label>
+                    <input type="checkbox" class="input_replaced" value="1" aria-describedby="sib-field-9fc6be45e7cd5ef25e4c186783f43182-4-help" id="OPT_IN" name="OPT_IN" required />
+                    <span class="checkbox checkbox_tick_positive" aria-hidden="true" style="margin-left:"></span><span style="font-size:14px; color:#3C4858;"><p>I agree to receive your emails and confirm that I have read the privacy policy and legal notice.</p></span>
+                  </label>
+                </div>
+              </div>
+              <div id="sib-field-9fc6be45e7cd5ef25e4c186783f43182-4-error" class="entry__error entry__error--primary" style="color:#661d1d; background-color:#ffeded; border-color:#ff4949;"></div>
+              <div id="sib-field-9fc6be45e7cd5ef25e4c186783f43182-4-help" class="entry__specification" style="color:#8390A4;">
+                You can unsubscribe anytime using the link in our newsletter.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding: 8px 0;">
+          <div class="sib-form-block" style="text-align: center">
+            <button class="sib-form-block__button sib-form-block__button-with-loader" style="font-size:16px; font-weight:700; color:#FFFFFF; background-color:#ff633e; border-width:0px; border-radius:3px;" form="sib-form" type="submit">
+              <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" aria-hidden="true">
+                <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"/>
+              </svg>
+              STAY UPDATED →
+            </button>
+          </div>
+        </div>
+
+        <div style="padding: 8px 0;">
+          <div class="sib-captcha sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+                <script>
+                  function handleCaptchaResponse() {
+                    var event = new Event('captchaChange');
+                    document.getElementById('sib-captcha').dispatchEvent(event);
+                    window.grecaptcha = window.turnstile;
+                  }
+                </script>
+                <div class="cf-turnstile g-recaptcha" data-sitekey="0x4AAAAAAGvCn6JWpRHgLBdW" id="sib-captcha" data-callback="handleCaptchaResponse" data-language="en"></div>
+              </div>
+              <div id="sib-field-9fc6be45e7cd5ef25e4c186783f43182-6-error" class="entry__error entry__error--primary" style="color:#661d1d; background-color:#ffeded; border-color:#ff4949;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding: 8px 0;">
+          <div class="sib-form__declaration" style="direction:ltr">
+            <div style="font-size:12px; text-align:left; color:#687484;">
+              <p>We work with Brevo to collect your data and send you our communications. Brevo acts on our behalf and according to our instructions. We remain responsible for how your data is used for this purpose. Brevo may also use some of this data on its own side to keep the platform secure (for example, to detect attempted fraud or hacking). You can find out more in <a href="https://www.brevo.com/de/legal/privacypolicy/" target="_blank" rel="nofollow noopener">Brevo's privacy policy.</a></p>
+            </div>
+          </div>
+        </div>
+
+        <input type="text" name="email_address_check" value="" class="input--hidden">
+        <input type="hidden" name="locale" value="en">
+
+      </form>
+    </div>
+  </div>
+</div>
+          <p class="newsletter__note">Your email address is processed by our newsletter provider Brevo for event updates only. Privacy policy: coming soon.</p>
       </div>
     </section>
 
@@ -150,6 +236,28 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    window.REQUIRED_CODE_ERROR_MESSAGE = 'Please select a country code.';
+    window.LOCALE = 'en';
+    window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "That doesn't look like a valid email address. Check your entry and try again.";
+    window.REQUIRED_ERROR_MESSAGE = "This field cannot be empty. ";
+    window.GENERIC_INVALID_MESSAGE = "That doesn't look like a valid email address. Check your entry and try again.";
+    window.INVALID_NUMBER = "That doesn't look like a valid email address. Check your entry and try again.";
+    window.INVALID_DATE = "Please enter a valid date";
+    window.REQUIRED_MULTISELECT_MESSAGE = 'Please select at least one option';
+    window.translation = {
+      common: {
+        selectedList: '{quantity} list selected',
+        selectedLists: '{quantity} lists selected',
+        selectedOption: '{quantity} selected',
+        selectedOptions: '{quantity} selected',
+      }
+    };
+    var AUTOHIDE = Boolean(0);
+  </script>
+  <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
   <script src="js/main.js"></script>
 </body>
