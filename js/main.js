@@ -55,13 +55,17 @@
 
   var interests = document.querySelectorAll("form[data-placeholder-form]");
 
+  var placeholderMessage =
+    document.documentElement.lang === "de"
+      ? "Danke für dein Interesse — das Formular ist noch nicht mit dem Newsletter-Dienst verbunden. Die echte Anmeldung folgt in Kürze."
+      : "Thanks for your interest — this form is not connected to the newsletter service yet. Real subscription is coming shortly.";
+
   interests.forEach(function (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      var note = form.querySelector(".form-note");
+      var note = form.querySelector(".form-note, .newsletter__note");
       if (note) {
-        note.textContent =
-          "Thanks — registration has not opened yet. We saved nothing; this form is a placeholder until launch.";
+        note.textContent = placeholderMessage;
       }
     });
   });
