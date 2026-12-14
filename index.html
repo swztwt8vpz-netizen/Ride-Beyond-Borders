@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
   <style>
     #sib-container input::placeholder { color: #c0ccda; }
@@ -74,7 +75,7 @@
       <div class="container split">
         <div class="reveal">
           <p class="eyebrow">The Challenge</p>
-          <h2>Not a race. A journey.</h2>
+          <h2>Not a race.<br>A journey.</h2>
           <p class="lede">
             Ride Beyond Borders is a self-supported ultra-cycling challenge across Europe.
             There is no prize money and no podium — the reward is the ride itself: the
@@ -82,16 +83,16 @@
           </p>
           <p class="lede">
             The route deliberately connects places that tell the story of Europe — of war
-            and reconciliation, of borders opened and institutions built. Around 70% of
-            this journey is ultra-cycling and adventure. The other 30% is history you
-            ride through, not read about.
+            and reconciliation, of borders opened and institutions built. You ride through
+            them instead of reading about them — and somewhere between the second and
+            third night, you stop being a spectator.
           </p>
         </div>
         <ul class="pillars reveal">
           <li><span class="num">01</span><span><strong>Self-supported.</strong> You organise your own sleep, food, repairs and navigation. No follow cars, no luggage service.</span></li>
-          <li><span class="num">02</span><span><strong>Personal challenge.</strong> Your only benchmark is yourself. Finishers are celebrated, not ranked.</span></li>
+          <li><span class="num">02</span><span><strong>Personal challenge.</strong> Your only benchmark is yourself. Finishers are celebrated — all of them. Whether you cross the line after four days or seven: anyone who takes on the challenge has earned the same respect.</span></li>
           <li><span class="num">03</span><span><strong>Shared journey.</strong> A community of riders who started as strangers and finish as friends — before, during and after the ride.</span></li>
-          <li><span class="num">04</span><span><strong>More than kilometres.</strong> Every checkpoint is a place where European history happened. The route is the story.</span></li>
+          <li><span class="num">04</span><span><strong>More than kilometres.</strong> At every checkpoint, Europe has written history. On this ride, you write your own.</span></li>
         </ul>
       </div>
     </section>
@@ -114,14 +115,7 @@
 
         <div class="route-layout reveal">
           <div class="map-frame">
-            <svg id="route-map-svg" viewBox="0 0 1000 780" role="group" aria-label="Stylised map of the route through Belgium, Luxembourg, France and Germany">
-              <g aria-hidden="true">
-                <path class="route-land" d="M430 60 L500 40 L560 70 L545 130 L600 150 L660 120 L760 140 L830 220 L820 330 L780 420 L800 520 L760 600 L660 640 L560 610 L500 560 L430 540 L370 470 L350 380 L320 300 L360 220 L400 160 Z"/>
-                <path class="route-land" d="M300 120 L340 100 L360 160 L340 220 L300 240 L280 180 Z"/>
-                <path class="route-land" d="M620 20 L760 10 L800 80 L740 120 L680 90 L640 60 Z"/>
-              </g>
-              <g id="route-markers"></g>
-            </svg>
+            <div id="route-map" aria-label="Interactive map of the route through Belgium, Luxembourg, France and Germany"></div>
           </div>
           <aside class="map-panel" id="route-panel" aria-live="polite">
             <noscript>
@@ -131,6 +125,8 @@
             </noscript>
           </aside>
         </div>
+
+        <div class="route-profile reveal" id="route-profile"></div>
       </div>
     </section>
 
@@ -156,22 +152,25 @@
           <p class="eyebrow">The Spirit</p>
           <h2>United by the Journey</h2>
           <p class="lede">
-            Ultra-cycling looks like a solo sport. It never is. Everyone who has ridden
-            through a second night knows it: the community carries you as much as your legs do.
+            Ultra-cycling looks like a solo sport. It never is. Behind every solo ride
+            there is hard work — and people who make it possible: those who looked after
+            you before the start, those who follow your dot through the night, those who
+            carry you through the hardest minute. And when you cross the finish line in
+            Münster, all of them are in the picture.
           </p>
         </div>
         <div class="prose-grid">
           <article class="prose-card reveal">
             <h3>Community</h3>
-            <p>A crew of riders, volunteers and locals who share the same roads and the same stories. Trackleaders cheering in the middle of the night, shared bakery stops, finish-line hugs.</p>
+            <p>Riders, locals and the people following your dot at home — the same roads, the same stories. A short conversation in the early morning, a bakery stop shared with someone you had never met, a hug at the finish line. At the checkpoints, a small box with a stamp code is there for you — around the clock, with no one having to wait up.</p>
           </article>
           <article class="prose-card reveal">
             <h3>Adventure</h3>
-            <p>Unknown roads, changing weather, a route that does not care about your plan. Self-supported riding is problem-solving at 25 km/h — and that is exactly the point.</p>
+            <p>Unknown roads, changing weather, a route that does not care about your plan. Riding self-supported means adapting your plans and facing the unpredictable challenges a journey like this brings with it.</p>
           </article>
           <article class="prose-card reveal">
             <h3>Personal Limits</h3>
-            <p>No rankings, no prizes. The only record that matters is the one you set for yourself — and the version of you that crosses the finish line in Münster.</p>
+            <p>Somewhere in the second night, your limits begin to move. What felt impossible before the start becomes the plan. The only record that matters is the one you set for yourself — and the version of you that crosses the finish line in Münster.</p>
           </article>
         </div>
       </div>
@@ -373,6 +372,7 @@
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
   <script src="js/main.js"></script>
-  <script src="js/route-map.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/route-map.js?v=2"></script>
 </body>
 </html>
