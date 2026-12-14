@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=3">
+  <link rel="stylesheet" href="../css/styles.css?v=4">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
   <style>
     #sib-container input::placeholder { color: #c0ccda; }
@@ -74,7 +75,7 @@
       <div class="container split">
         <div class="reveal">
           <p class="eyebrow">Das Konzept</p>
-          <h2>Kein Rennen. Eine Reise.</h2>
+          <h2>Kein Rennen.<br>Eine Reise.</h2>
           <p class="lede">
             Ride Beyond Borders ist eine self-supported Ultra-Cycling-Challenge durch Europa.
             Es gibt kein Preisgeld und kein Podium — die Belohnung ist die Fahrt selbst:
@@ -83,16 +84,16 @@
           </p>
           <p class="lede">
             Die Strecke verbindet bewusst Orte, die die Geschichte Europas erzählen — von
-            Krieg und Versöhnung, von offenen Grenzen und gebauten Institutionen. Etwa 70 %
-            dieser Reise sind Ultra-Cycling und Abenteuer. Die anderen 30 % sind Geschichte,
-            die du durchfährst statt liest.
+            Krieg und Versöhnung, von offenen Grenzen und gebauten Institutionen. Du
+            durchfährst sie, statt sie zu lesen — und irgendwo zwischen der zweiten und
+            dritten Nacht hörst du auf, Zuschauer zu sein.
           </p>
         </div>
         <ul class="pillars reveal">
           <li><span class="num">01</span><span><strong>Self-supported.</strong> Du organisierst Schlaf, Verpflegung, Reparaturen und Navigation selbst. Keine Begleitwagen, kein Gepäckservice.</span></li>
-          <li><span class="num">02</span><span><strong>Persönliche Herausforderung.</strong> Dein einziger Maßstab bist du selbst. Gefeiert werden Finisher, nicht Platzierungen.</span></li>
+          <li><span class="num">02</span><span><strong>Persönliche Herausforderung.</strong> Dein einziger Maßstab bist du selbst. Gefeiert werden Finisher — alle. Ob du nach vier oder nach sieben Tagen über die Ziellinie fährst: Wer sich der Herausforderung stellt, verdient dieselbe Anerkennung.</span></li>
           <li><span class="num">03</span><span><strong>Gemeinschaft.</strong> Eine Crew von Ridern, die als Fremde starten und als Freunde finishen — vorher, während und nach der Fahrt.</span></li>
-          <li><span class="num">04</span><span><strong>Mehr als Kilometer.</strong> An jedem Checkpoint hat Europa Geschichte geschrieben. Die Strecke ist die Geschichte.</span></li>
+          <li><span class="num">04</span><span><strong>Mehr als Kilometer.</strong> An jedem Checkpoint hat Europa Geschichte geschrieben. Auf dieser Fahrt schreibst du deine eigene.</span></li>
         </ul>
       </div>
     </section>
@@ -115,14 +116,7 @@
 
         <div class="route-layout reveal">
           <div class="map-frame">
-            <svg id="route-map-svg" viewBox="0 0 1000 780" role="group" aria-label="Stilisierte Karte der Strecke durch Belgien, Luxemburg, Frankreich und Deutschland">
-              <g aria-hidden="true">
-                <path class="route-land" d="M430 60 L500 40 L560 70 L545 130 L600 150 L660 120 L760 140 L830 220 L820 330 L780 420 L800 520 L760 600 L660 640 L560 610 L500 560 L430 540 L370 470 L350 380 L320 300 L360 220 L400 160 Z"/>
-                <path class="route-land" d="M300 120 L340 100 L360 160 L340 220 L300 240 L280 180 Z"/>
-                <path class="route-land" d="M620 20 L760 10 L800 80 L740 120 L680 90 L640 60 Z"/>
-              </g>
-              <g id="route-markers"></g>
-            </svg>
+            <div id="route-map" aria-label="Interaktive Karte der Strecke durch Belgien, Luxemburg, Frankreich und Deutschland"></div>
           </div>
           <aside class="map-panel" id="route-panel" aria-live="polite">
             <noscript>
@@ -132,6 +126,8 @@
             </noscript>
           </aside>
         </div>
+
+        <div class="route-profile reveal" id="route-profile"></div>
       </div>
     </section>
 
@@ -157,23 +153,25 @@
           <p class="eyebrow">Der Spirit</p>
           <h2>United by the Journey</h2>
           <p class="lede">
-            Ultra-Cycling sieht aus wie ein Solosport. Ist es aber nie. Jeder, der durch eine
-            zweite Nacht gefahren ist, kennt es: Die Gemeinschaft trägt dich mindestens so sehr
-            wie deine Beine.
+            Ultra-Cycling sieht aus wie ein Solosport. Ist es aber nie. Hinter jeder
+            Solo-Fahrt steht harte Arbeit — und Menschen, die sie möglich machen: die dich
+            vor dem Start versorgt haben, die nachts am Tracker mitfiebern, die dich in der
+            schwierigsten Minute weiterbringen. Und wenn du in Münster über die Ziellinie
+            fährst, sind alle mit im Bild.
           </p>
         </div>
         <div class="prose-grid">
           <article class="prose-card reveal">
             <h3>Gemeinschaft</h3>
-            <p>Eine Crew aus Ridern, Volunteers und Locals, die dieselben Straßen und denselben Geschichten teilen. Mitfiebern nachts am Tracker, geteilte Bäckerei-Stops, Umarmungen an der Ziellinie.</p>
+            <p>Rider, Locals und Menschen, die von zuhause deinen Punkt auf dem Tracker verfolgen — dieselben Straßen, dieselben Geschichten. Ein kurzes Gespräch am frühen Morgen, ein Bäckerei-Stop, geteilt mit jemandem, den du vorher nicht kanntest, eine Umarmung an der Ziellinie. An den Checkpoints hilft dir eine kleine Box mit Stempel-Code weiter — rund um die Uhr, ohne dass jemand auf dich warten muss.</p>
           </article>
           <article class="prose-card reveal">
             <h3>Abenteuer</h3>
-            <p>Unbekannte Straßen, wechselndes Wetter, eine Strecke, die sich nicht um deinen Plan schert. Self-supported zu fahren heißt, Probleme mit 25 km/h zu lösen — und genau darum geht es.</p>
+            <p>Unbekannte Straßen, wechselndes Wetter, eine Strecke, die sich nicht um deinen Plan schert. Self-supported zu fahren heißt, seine Pläne anzupassen und sich den unberechenbaren Herausforderungen zu stellen, die so eine Fahrt mit sich bringt.</p>
           </article>
           <article class="prose-card reveal">
             <h3>Persönliche Grenzen</h3>
-            <p>Keine Ranglisten, keine Preise. Der einzige Rekord, der zählt, ist der, den du dir selbst setzt — und die Version von dir, die in Münster über die Ziellinie fährt.</p>
+            <p>Irgendwann in der zweiten Nacht verschieben sich deine Grenzen. Was vor dem Start unmöglich wirkte, wird Plan. Der einzige Rekord, der zählt, ist der, den du dir selbst setzt — und die Version von dir, die in Münster über die Ziellinie fährt.</p>
           </article>
         </div>
       </div>
@@ -375,6 +373,7 @@
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
   <script src="../js/main.js"></script>
-  <script src="../js/route-map.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/route-map.js?v=2"></script>
 </body>
 </html>

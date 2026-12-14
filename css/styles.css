@@ -520,6 +520,240 @@ a:hover { color: var(--coral); }
 
 .map-frame svg { width: 100%; height: auto; }
 
+/* ---------- Live map (Leaflet) ---------- */
+
+#route-map {
+  height: 540px;
+  border-radius: var(--radius);
+  z-index: 0;
+}
+
+.leaflet-container.rbb-map {
+  font-family: var(--font-body);
+  background: #e7e3da;
+}
+
+.rbb-tiles {
+  filter: grayscale(1) sepia(0.14) contrast(0.96) brightness(1.02);
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(242, 238, 232, 0.85) !important;
+  color: #5a5a5a !important;
+}
+
+.leaflet-control-attribution a { color: var(--eu-blue) !important; }
+
+.rbb-marker {
+  background: none;
+  border: none;
+}
+
+.rbb-marker__inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translate(-9px, -9px);
+  cursor: pointer;
+}
+
+.rbb-dot {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--anthracite);
+  border: 3px solid var(--cream);
+  box-shadow: 0 0 0 2px rgba(32, 32, 32, 0.35);
+  transition: transform 0.2s var(--ease), background 0.2s;
+}
+
+.rbb-marker:hover .rbb-dot,
+.rbb-marker.is-active .rbb-dot {
+  background: var(--coral);
+  transform: scale(1.3);
+}
+
+.rbb-marker.is-start .rbb-dot,
+.rbb-marker.is-finish .rbb-dot {
+  background: var(--coral);
+}
+
+.rbb-marker.is-start .rbb-dot::after,
+.rbb-marker.is-finish .rbb-dot::after {
+  content: "";
+  position: absolute;
+}
+
+.rbb-pulse {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--coral);
+  animation: rbb-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes rbb-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.rbb-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--anthracite);
+  background: rgba(242, 238, 232, 0.92);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 1px 6px rgba(32, 32, 32, 0.25);
+}
+
+.rbb-marker.is-active .rbb-label {
+  background: var(--eu-blue);
+  color: var(--cream);
+}
+
+.route-line-live {
+  stroke-dasharray: 7 9;
+  animation: route-dash 2.4s linear infinite;
+}
+
+.rbb-rider {
+  background: none;
+  border: none;
+}
+
+.rbb-rider__inner {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  transform: translate(-13px, -13px);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.rbb-rider__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--coral);
+  border: 2px solid var(--cream);
+  box-shadow: 0 0 0 2px rgba(255, 99, 62, 0.4), 0 0 14px rgba(255, 99, 62, 0.55);
+}
+
+.rbb-rider__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--coral);
+  animation: rbb-pulse 1.8s ease-out infinite;
+}
+
+.map-fallback {
+  padding: var(--space-md);
+  color: var(--muted);
+}
+
+/* ---------- Route profile ---------- */
+
+.route-profile {
+  margin-top: var(--space-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 238, 232, 0.14);
+  border-radius: var(--radius);
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+}
+
+.route-profile__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.route-profile__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.route-profile__note {
+  font-size: 0.75rem;
+  color: var(--muted-light);
+  text-align: right;
+}
+
+.route-profile svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.profile-area {
+  fill: rgba(255, 99, 62, 0.12);
+  stroke: none;
+}
+
+.profile-path {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-profile.is-visible .profile-path {
+  stroke-dasharray: var(--profile-len, 2000);
+  stroke-dashoffset: var(--profile-len, 2000);
+  animation: profile-draw 3.2s var(--ease) forwards;
+}
+
+@keyframes profile-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.profile-dot {
+  fill: var(--cream);
+  stroke: var(--coral);
+  stroke-width: 2.5;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.4s;
+}
+
+.route-profile.is-visible .profile-dot { opacity: 1; }
+
+.profile-dot.is-flag { fill: var(--coral); }
+
+.profile-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  fill: var(--muted-light);
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+
+.profile-baseline {
+  stroke: rgba(242, 238, 232, 0.2);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+
 .route-land {
   fill: rgba(242, 238, 232, 0.07);
   stroke: rgba(242, 238, 232, 0.25);
@@ -647,8 +881,16 @@ a:hover { color: var(--coral); }
 
 .checkpoints {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-md);
+}
+
+@media (max-width: 980px) {
+  .checkpoints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .checkpoints { grid-template-columns: 1fr; }
 }
 
 .cp-card {
@@ -969,6 +1211,10 @@ a:hover { color: var(--coral); }
 }
 
 .prose-card h3 { color: var(--eu-blue); }
+
+.prose-card p {
+  color: var(--anthracite);
+}
 
 .prose-card ul {
   margin: 0;
