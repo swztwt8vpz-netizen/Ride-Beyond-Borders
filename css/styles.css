@@ -534,7 +534,7 @@ a:hover { color: var(--coral); }
 }
 
 .rbb-tiles {
-  filter: grayscale(1) sepia(0.14) contrast(0.96) brightness(1.02);
+  filter: saturate(0.85);
 }
 
 .leaflet-control-attribution {
@@ -1400,4 +1400,11 @@ a:hover { color: var(--coral); }
     opacity: 1;
     transform: none;
   }
+}
+
+/* ---------- Komoot link ---------- */
+
+.route-komoot-wrap {
+  margin-top: var(--space-md);
+  text-align: center;
 }
