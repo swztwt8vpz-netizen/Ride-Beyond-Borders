@@ -1,5 +1,5 @@
 /* ============================================================
-   Route map + checkpoint gallery.
+   Route map + checkpoint gallery — bilingual (EN/DE).
    Single source of truth: the CHECKPOINTS array below.
    Coordinates are SVG units in the stylised Europe map
    (viewBox 0 0 1000 780). Distances/elevation stay null
@@ -9,92 +9,161 @@
 (function () {
   "use strict";
 
+  var LANG = document.documentElement.lang === "de" ? "de" : "en";
+  var PATH_PREFIX = LANG === "de" ? "../" : "";
+
+  var I18N = {
+    en: {
+      checkpoint: "Checkpoint",
+      start: "Start",
+      finish: "Finish",
+      country: "Country",
+      distance: "Distance",
+      elevation: "Elevation",
+      tba: "TBA",
+      placeholderAlt: "Placeholder photograph for",
+      altSuffix: "— replace with real photography",
+      startSuffix: "Start",
+      finishSuffix: "Finish"
+    },
+    de: {
+      checkpoint: "Checkpoint",
+      start: "Start",
+      finish: "Ziel",
+      country: "Land",
+      distance: "Distanz",
+      elevation: "Höhenmeter",
+      tba: "TBA",
+      placeholderAlt: "Platzhalterfoto für",
+      altSuffix: "— bitte durch echte Fotografie ersetzen",
+      startSuffix: "Start",
+      finishSuffix: "Ziel"
+    }
+  };
+
+  var T = I18N[LANG];
+
   var CHECKPOINTS = [
     {
       num: "01",
-      name: "Münster",
-      subtitle: "The Start — Schlossplatz",
-      country: "Germany",
+      name: { en: "Münster", de: "Münster" },
+      subtitle: {
+        en: "The Start — Schlossplatz",
+        de: "Der Start — Schlossplatz"
+      },
+      country: { en: "Germany", de: "Deutschland" },
       x: 640,
       y: 250,
       labelPos: "right",
       start: true,
       image: "assets/checkpoints/cp-01.svg",
-      text:
-        "The journey begins on Münster's Schlossplatz. The route leads west out of Westphalia — and will one day return to close the circle where the Peace of Westphalia was signed."
+      text: {
+        en: "The journey begins on Münster's Schlossplatz. The route leads west out of Westphalia — and will one day return to close the circle where the Peace of Westphalia was signed.",
+        de: "Die Reise beginnt auf Münsters Schlossplatz. Die Strecke führt nach Westen aus Westfalen hinaus — und wird eines Tages dorthin zurückkehren, wo der Westfälische Friede geschlossen wurde."
+      }
     },
     {
       num: "02",
-      name: "Brüssel",
-      subtitle: "Heart of Europe",
-      country: "Belgium",
+      name: { en: "Brussels", de: "Brüssel" },
+      subtitle: {
+        en: "Heart of Europe",
+        de: "Herz Europas"
+      },
+      country: { en: "Belgium", de: "Belgien" },
       x: 545,
       y: 300,
       labelPos: "left",
       image: "assets/checkpoints/cp-02.svg",
-      text:
-        "Home to the institutions of the European Union. Riders roll through the quarter where European decisions are made — a reminder that crossing this continent together is itself a political achievement."
+      text: {
+        en: "Home to the institutions of the European Union. Riders roll through the quarter where European decisions are made — a reminder that crossing this continent together is itself a political achievement.",
+        de: "Heimat der Institutionen der Europäischen Union. Die Rider rollen durch das Viertel, in dem europäische Entscheidungen fallen — eine Erinnerung daran, dass das gemeinsame Überqueren dieses Kontinents selbst eine politische Leistung ist."
+      }
     },
     {
       num: "03",
-      name: "Schengen",
-      subtitle: "Where Borders Opened",
-      country: "Luxembourg",
+      name: { en: "Schengen", de: "Schengen" },
+      subtitle: {
+        en: "Where Borders Opened",
+        de: "Wo Grenzen sich öffneten"
+      },
+      country: { en: "Luxembourg", de: "Luxemburg" },
       x: 585,
       y: 395,
       labelPos: "right",
       image: "assets/checkpoints/cp-03.svg",
-      text:
-        "A small wine village on the Moselle where the Schengen Agreement was signed in 1985 — the moment internal border controls across much of Europe began to disappear. For a self-supported rider, this is the ride's quiet heart."
+      text: {
+        en: "A small wine village on the Moselle where the Schengen Agreement was signed in 1985 — the moment internal border controls across much of Europe began to disappear. For a self-supported rider, this is the ride's quiet heart.",
+        de: "Ein kleines Weindorf an der Mosel, wo 1985 das Schengener Abkommen unterzeichnet wurde — der Moment, in dem die inneren Grenzkontrollen in weiten Teilen Europas zu verschwinden begannen. Für einen Self-supported-Rider ist das der stille Kern der Fahrt."
+      }
     },
     {
       num: "04",
-      name: "Verdun",
-      subtitle: "Memory of the Great War",
-      country: "France",
+      name: { en: "Verdun", de: "Verdun" },
+      subtitle: {
+        en: "Memory of the Great War",
+        de: "Erinnerung an den Ersten Weltkrieg"
+      },
+      country: { en: "France", de: "Frankreich" },
       x: 540,
       y: 440,
       labelPos: "left",
       image: "assets/checkpoints/cp-04.svg",
-      text:
-        "Site of the 1916 battle that became a symbol of Franco-German reconciliation. The memorial landscape around Verdun asks riders to slow down for a moment and remember why an open Europe matters."
+      text: {
+        en: "Site of the 1916 battle that became a symbol of Franco-German reconciliation. The memorial landscape around Verdun asks riders to slow down for a moment and remember why an open Europe matters.",
+        de: "Schauplatz der Schlacht von 1916, die zum Symbol der deutsch-französischen Aussöhnung wurde. Die Gedenklandschaft rund um Verdun bittet die Rider, einen Moment innezuhalten und sich zu erinnern, warum ein offenes Europa zählt."
+      }
     },
     {
       num: "05",
-      name: "Straßburg",
-      subtitle: "Seat of the Parliament",
-      country: "France",
+      name: { en: "Strasbourg", de: "Straßburg" },
+      subtitle: {
+        en: "Seat of the Parliament",
+        de: "Sitz des Parlaments"
+      },
+      country: { en: "France", de: "Frankreich" },
       x: 615,
       y: 460,
       labelPos: "right",
       image: "assets/checkpoints/cp-05.svg",
-      text:
-        "Strasbourg hosts the European Parliament — built in a city that changed hands four times in less than a century, and became a capital of reconciliation instead."
+      text: {
+        en: "Strasbourg hosts the European Parliament — built in a city that changed hands four times in less than a century, and became a capital of reconciliation instead.",
+        de: "Straßburg beherbergt das Europäische Parlament — gebaut in einer Stadt, die in weniger als einem Jahrhundert viermal die Hoheit wechselte und stattdessen eine Hauptstadt der Versöhnung wurde."
+      }
     },
     {
       num: "06",
-      name: "Völklinger Hütte",
-      subtitle: "Iron & Industry",
-      country: "Germany",
+      name: { en: "Völklinger Hütte", de: "Völklinger Hütte" },
+      subtitle: {
+        en: "Iron & Industry",
+        de: "Eisen & Industrie"
+      },
+      country: { en: "Germany", de: "Deutschland" },
       x: 575,
       y: 425,
       labelPos: "left",
       image: "assets/checkpoints/cp-06.svg",
-      text:
-        "A UNESCO World Heritage ironworks in the Saarland, monument to the coal and steel industry on which the first European community was founded in 1951."
+      text: {
+        en: "A UNESCO World Heritage ironworks in the Saarland, monument to the coal and steel industry on which the first European community was founded in 1951.",
+        de: "Ein UNESCO-Welterbe-Hüttenwerk im Saarland, Denkmal der Kohle- und Stahlindustrie, auf der 1951 die erste europäische Gemeinschaft gegründet wurde."
+      }
     },
     {
       num: "07",
-      name: "Münster",
-      subtitle: "The Finish — Historisches Rathaus",
-      country: "Germany",
+      name: { en: "Münster", de: "Münster" },
+      subtitle: {
+        en: "The Finish — Historic Town Hall",
+        de: "Das Ziel — Historisches Rathaus"
+      },
+      country: { en: "Germany", de: "Deutschland" },
       x: 640,
       y: 250,
       labelPos: "right",
       finish: true,
       image: "assets/checkpoints/cp-07.svg",
-      text:
-        "The route closes at the Historic Town Hall of Münster, where the Peace of Westphalia ended the Thirty Years' War in 1648. Beyond Borders. United by the Journey."
+      text: {
+        en: "The route closes at the Historic Town Hall of Münster, where the Peace of Westphalia ended the Thirty Years' War in 1648. Beyond Borders. United by the Journey.",
+        de: "Die Strecke endet am Historischen Rathaus von Münster, wo 1648 der Westfälische Friede den Dreißigjährigen Krieg beendete. Beyond Borders. United by the Journey."
+      }
     }
   ];
 
@@ -116,17 +185,21 @@
   var panel = document.querySelector("#route-panel");
 
   function panelTemplate(cp) {
-    var dist = cp.distanceKm ? cp.distanceKm + " km" : "TBA";
-    var elev = cp.elevationM ? cp.elevationM.toLocaleString("en-US") + " m" : "TBA";
+    var dist = cp.distanceKm ? cp.distanceKm + " km" : T.tba;
+    var elev = cp.elevationM ? cp.elevationM.toLocaleString(LANG === "de" ? "de-DE" : "en-US") + " m" : T.tba;
+    var flags = [];
+    if (cp.start) flags.push(T.start);
+    if (cp.finish) flags.push(T.finish);
+    var flagLabel = flags.length ? " · " + flags.join(" / ") : "";
     return (
-      '<p class="map-panel__num">Checkpoint ' + cp.num + (cp.start ? " · Start" : "") + (cp.finish ? " · Finish" : "") + "</p>" +
-      '<h3 class="map-panel__title">' + cp.name + "</h3>" +
-      '<p class="map-panel__subtitle">' + cp.subtitle + "</p>" +
-      "<p>" + cp.text + "</p>" +
+      '<p class="map-panel__num">' + T.checkpoint + " " + cp.num + flagLabel + "</p>" +
+      '<h3 class="map-panel__title">' + cp.name[LANG] + "</h3>" +
+      '<p class="map-panel__subtitle">' + cp.subtitle[LANG] + "</p>" +
+      "<p>" + cp.text[LANG] + "</p>" +
       '<dl class="map-panel__stats">' +
-      "<div><dt>Country</dt><dd>" + cp.country + "</dd></div>" +
-      "<div><dt>Distance</dt><dd>" + dist + "</dd></div>" +
-      "<div><dt>Elevation</dt><dd>" + elev + "</dd></div>" +
+      "<div><dt>" + T.country + "</dt><dd>" + cp.country[LANG] + "</dd></div>" +
+      "<div><dt>" + T.distance + "</dt><dd>" + dist + "</dd></div>" +
+      "<div><dt>" + T.elevation + "</dt><dd>" + elev + "</dd></div>" +
       "</dl>"
     );
   }
@@ -162,7 +235,7 @@
           tabindex: "0",
           role: "button",
           "aria-pressed": "false",
-          "aria-label": "Checkpoint " + cp.num + " " + cp.name + " — " + cp.subtitle
+          "aria-label": T.checkpoint + " " + cp.num + " " + cp.name[LANG] + " — " + cp.subtitle[LANG]
         });
 
         g.appendChild(el("circle", { class: "hit", cx: cp.x, cy: cp.y, r: 20 }));
@@ -176,7 +249,7 @@
           y: cp.y + 5,
           "text-anchor": cp.labelPos === "left" ? "end" : "start"
         });
-        text.textContent = cp.name;
+        text.textContent = cp.name[LANG];
         g.appendChild(text);
 
         g.addEventListener("click", function () {
@@ -209,23 +282,22 @@
       var card = document.createElement("article");
       card.className = "cp-card reveal";
 
-      var flag = cp.start ? "Start" : cp.finish ? "Finish" : "";
-      var numLabel = flag ? cp.num + " / " + cp.name + " — " + flag : cp.num + " / " + cp.name;
+      var flag = cp.start ? T.startSuffix : cp.finish ? T.finishSuffix : "";
+      var numLabel = flag ? cp.num + " / " + cp.name[LANG] + " — " + flag : cp.num + " / " + cp.name[LANG];
 
       card.innerHTML =
-        '<img class="cp-card__img" src="' + cp.image + '" alt="Placeholder photograph for ' + cp.name + ' — replace with real photography" loading="lazy">' +
+        '<img class="cp-card__img" src="' + PATH_PREFIX + cp.image + '" alt="' + T.placeholderAlt + " " + cp.name[LANG] + " " + T.altSuffix + '" loading="lazy">' +
         '<div class="cp-card__scrim" aria-hidden="true"></div>' +
         '<div class="cp-card__body">' +
         '<p class="cp-card__num">' + numLabel + "</p>" +
-        '<h3>' + cp.name + "</h3>" +
-        '<p class="cp-card__subtitle">' + cp.subtitle + "</p>" +
-        '<p class="cp-card__text">' + cp.text + "</p>" +
+        "<h3>" + cp.name[LANG] + "</h3>" +
+        '<p class="cp-card__subtitle">' + cp.subtitle[LANG] + "</p>" +
+        '<p class="cp-card__text">' + cp.text[LANG] + "</p>" +
         "</div>";
 
       gallery.appendChild(card);
 
       if ("IntersectionObserver" in window) {
-        card.classList.add("reveal");
         var observer = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (entry) {

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anmeldung — Ride Beyond Borders</title>
+  <meta name="description" content="Anmeldeinformationen für die self-supported Ultra-Cycling-Challenge Ride Beyond Borders: Gebühren, Fristen und Teilnahme.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="index.html">Ride Beyond <span>Borders</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Navigation umschalten">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="index.html#route">Die Strecke</a></li>
+          <li><a href="index.html#challenge">Das Konzept</a></li>
+          <li><a href="rider-manual.html">Rider Manual</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="register.html" aria-current="page">Anmeldung</a></li>
+        </ul>
+      </nav>
+      <p class="lang-switch" aria-label="Sprache / Language">
+        <a href="../register.html" lang="en">EN</a>
+        <a href="register.html" class="is-active" aria-current="true" lang="de">DE</a>
+      </p>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Anmeldung</p>
+        <h1>Mach dir deinen Platz auf der Strecke</h1>
+        <p class="lede">
+          Ride Beyond Borders befindet sich noch in der Planungsphase. Termine, Gebühren und
+          die finale Strecke stehen noch nicht fest — diese Seite wird mit der Anmeldung zur
+          vollständigen Anmeldeerfahrung.
+        </p>
+        <p class="tba">Anmeldung öffnet: Coming Soon</p>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="how-it-works">
+      <div class="container reg-grid">
+        <div>
+          <p class="eyebrow">So wird es ablaufen</p>
+          <h2>Drei Schritte zur Startlinie</h2>
+          <p class="lede">
+            Der genaue Ablauf wird mit der Anmeldungsöffnung bekannt gegeben. Das kannst du erwarten:
+          </p>
+          <ol class="reg-steps">
+            <li>
+              <strong>Interesse anmelden</strong>
+              <p>Hinterlasse deine Kontaktdaten, damit wir dich benachrichtigen, sobald die Anmeldung öffnet. Die Plätze werden begrenzt sein.</p>
+            </li>
+            <li>
+              <strong>Bestätigen &amp; vorbereiten</strong>
+              <p>Anmeldung abschließen, Rider Manual und GPX-Route erhalten, das Tracking-Setup erledigen.</p>
+            </li>
+            <li>
+              <strong>Fahren</strong>
+              <p>Start auf Münsters Schlossplatz. Fahre deine eigene Fahrt. Ziel: das Historische Rathaus.</p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <p class="eyebrow">Die Fakten</p>
+          <h2>Alle Details</h2>
+          <dl class="stats-strip">
+            <div><dt>Startgeld</dt><dd>TBA</dd></div>
+            <div><dt>Anmeldefenster</dt><dd>TBA</dd></div>
+            <div><dt>Event-Termin</dt><dd>TBA</dd></div>
+            <div><dt>Start / Ziel</dt><dd>Münster</dd></div>
+          </dl>
+          <p class="form-note" style="margin-top:1.5rem">
+            Es sind noch keine Gebühren, Termine oder Kontingente bestätigt — alles, was hier
+            mit „TBA" oder „Coming Soon" markiert ist, wird mit fortschreitender Planung aktualisiert.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--blue" id="notify">
+      <div class="container reg-grid">
+        <div>
+          <p class="eyebrow">Als Erste erfahren</p>
+          <h2>Interesse anmelden</h2>
+          <p class="lede">
+            Hinterlasse deine E-Mail-Adresse, und wir informieren dich, sobald die Anmeldung
+            öffnet. Kein Spam — nur der Moment, in dem die Strecke live geht.
+          </p>
+        </div>
+        <form class="form-card" data-placeholder-form novalidate>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <label for="email">E-Mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <label for="experience">Ultra-Cycling-Erfahrung</label>
+          <select id="experience" name="experience">
+            <option>Erstes Ultra — ich bin fürs Abenteuer dabei</option>
+            <option>Etwas Langstreckenerfahrung</option>
+            <option>Erfahrene:r Ultrarandonneur:in / Bikepacker:in</option>
+            <option>Mehrere Ultra-Rennen gefinished</option>
+          </select>
+          <button class="btn btn--primary" type="submit">Mich benachrichtigen</button>
+          <p class="form-note">
+            Platzhalter-Formular — es werden noch keine Daten gespeichert oder gesendet. Das
+            Live-Formular wird mit der Anmeldungsöffnung aktiviert, zusammen mit der
+            Datenschutzerklärung.
+          </p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand">Ride Beyond <span>Borders</span></p>
+          <p>Self-supported Ultra-Cycling durch das historische Europa.<br>Beyond Borders. United by the Journey.</p>
+        </div>
+        <nav aria-label="Fußnavigation">
+          <ul>
+            <li><a href="index.html">Start</a></li>
+            <li><a href="index.html#route">Die Strecke</a></li>
+            <li><a href="index.html#challenge">Das Konzept</a></li>
+            <li><a href="rider-manual.html">Rider Manual</a></li>
+            <li><a href="register.html">Anmeldung</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__legal">
+        <p>© Ride Beyond Borders — Konzept in der Vorplanung. Name, Strecke und Termine sind vorläufig.</p>
+        <p>Impressum &amp; Datenschutzerklärung: coming soon.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
