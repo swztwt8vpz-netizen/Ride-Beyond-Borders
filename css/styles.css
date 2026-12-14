@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&family=Gochi+Hand&display=swap");
+
 /* ============================================================
    RIDE BEYOND BORDERS — Ultra-Cycling Challenge
    Design tokens, base styles, components.
@@ -15,7 +17,8 @@
   --muted: rgba(32, 32, 32, 0.62);
   --muted-light: rgba(242, 238, 232, 0.85);
 
-  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Shantell Sans", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-hand: "Gochi Hand", "Shantell Sans", cursive;
   --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
 
   --space-xs: 0.5rem;
@@ -534,7 +537,7 @@ a:hover { color: var(--coral); }
 }
 
 .rbb-tiles {
-  filter: grayscale(1) sepia(0.14) contrast(0.96) brightness(1.02);
+  filter: saturate(0.85);
 }
 
 .leaflet-control-attribution {
@@ -604,7 +607,7 @@ a:hover { color: var(--coral); }
 }
 
 .rbb-label {
-  font-family: var(--font-display);
+  font-family: var(--font-hand);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -739,7 +742,7 @@ a:hover { color: var(--coral); }
 .profile-dot.is-flag { fill: var(--coral); }
 
 .profile-label {
-  font-family: var(--font-display);
+  font-family: var(--font-hand);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -1400,4 +1403,11 @@ a:hover { color: var(--coral); }
     opacity: 1;
     transform: none;
   }
+}
+
+/* ---------- Komoot link ---------- */
+
+.route-komoot-wrap {
+  margin-top: var(--space-md);
+  text-align: center;
 }
