@@ -13,7 +13,7 @@
   --anthracite: #202020;
   --white: #ffffff;
   --muted: rgba(32, 32, 32, 0.62);
-  --muted-light: rgba(242, 238, 232, 0.72);
+  --muted-light: rgba(242, 238, 232, 0.85);
 
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -851,8 +851,8 @@ a:hover { color: var(--coral); }
 
 .brevo-embed .sib-container {
   max-width: 100% !important;
-  background: rgba(242, 238, 232, 0.06) !important;
-  border: 1px solid rgba(242, 238, 232, 0.22) !important;
+  background: rgba(242, 238, 232, 0.12) !important;
+  border: 1px solid rgba(242, 238, 232, 0.4) !important;
   border-radius: var(--radius) !important;
   padding: 1.5rem 1.25rem !important;
 }
@@ -872,8 +872,8 @@ a:hover { color: var(--coral); }
 }
 
 .brevo-embed .entry__field input {
-  background: rgba(242, 238, 232, 0.14) !important;
-  border: 1.5px solid rgba(242, 238, 232, 0.5) !important;
+  background: rgba(242, 238, 232, 0.2) !important;
+  border: 1.5px solid rgba(242, 238, 232, 0.7) !important;
   border-radius: 999px !important;
   color: var(--cream) !important;
   font: inherit !important;
@@ -895,12 +895,12 @@ a:hover { color: var(--coral); }
 }
 
 .brevo-embed .entry__specification {
-  color: rgba(242, 238, 232, 0.8) !important;
+  color: rgba(242, 238, 232, 0.92) !important;
   margin-top: 0.4rem !important;
 }
 
 .brevo-embed .sib-optin span p {
-  color: rgba(242, 238, 232, 0.9) !important;
+  color: var(--cream) !important;
   font-family: var(--font-body) !important;
 }
 
@@ -924,7 +924,7 @@ a:hover { color: var(--coral); }
 }
 
 .brevo-embed .sib-form__declaration p {
-  color: rgba(242, 238, 232, 0.7) !important;
+  color: rgba(242, 238, 232, 0.85) !important;
   text-align: left !important;
 }
 
