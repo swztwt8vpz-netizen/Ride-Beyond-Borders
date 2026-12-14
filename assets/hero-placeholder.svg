@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder hero image — replace with an authentic ultra-cycling photograph">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00246b"/>
+      <stop offset="0.55" stop-color="#003399"/>
+      <stop offset="1" stop-color="#ff633e"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2eee8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f2eee8" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1180" cy="330" r="120" fill="#f2eee8" opacity="0.85"/>
+  <path d="M0 560 L260 420 L430 520 L620 380 L820 540 L1000 460 L1240 560 L1420 500 L1600 570 L1600 1000 L0 1000 Z" fill="#202020" opacity="0.55"/>
+  <path d="M0 640 L220 560 L480 640 L760 560 L1060 660 L1330 600 L1600 660 L1600 1000 L0 1000 Z" fill="#202020" opacity="0.8"/>
+  <path d="M700 1000 C 740 850 660 780 760 700 C 860 620 800 690 830 1000 Z" fill="#202020"/>
+  <path d="M742 1000 C 770 880 710 800 790 730" stroke="#f2eee8" stroke-width="6" stroke-dasharray="2 26" stroke-linecap="round" fill="none" opacity="0.9"/>
+  <g transform="translate(790 690)">
+    <circle cx="0" cy="0" r="26" fill="none" stroke="#202020" stroke-width="9"/>
+    <circle cx="0" cy="0" r="4" fill="#202020"/>
+    <path d="M0 0 L34 -34 M0 0 L-38 8 M0 0 L-6 -44" stroke="#202020" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <rect width="1600" height="1000" fill="url(#haze)"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="800" y="920" fill="#f2eee8" opacity="0.85" font-size="30" letter-spacing="6">PLACEHOLDER — REPLACE WITH AUTHENTIC ULTRA-CYCLING PHOTOGRAPHY</text>
+  </g>
+</svg>

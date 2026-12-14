@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ride Beyond Borders — Ultra-Cycling Challenge Across Europe</title>
+  <meta name="description" content="A self-supported ultra-cycling challenge connecting the historic places of Europe. Beyond Borders. United by the Journey.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="index.html">Ride Beyond <span>Borders</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="#route">The Route</a></li>
+          <li><a href="#challenge">The Challenge</a></li>
+          <li><a href="rider-manual.html">Rider Manual</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="register.html" class="nav__cta">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Intro">
+      <p class="hero__badge">Pre-launch concept · Dates TBA</p>
+      <div class="hero__inner">
+        <p class="hero__claim">Beyond Borders. United by the Journey.</p>
+        <h1>Ride Beyond Borders</h1>
+        <p class="hero__sub">
+          A self-supported ultra-cycling challenge through Europe — no prize money,
+          no podiums. Just you, your bike, and a route that connects the places where
+          European history was written.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#route">Explore the Route</a>
+          <a class="btn btn--ghost" href="register.html">Join the Challenge</a>
+        </div>
+        <dl class="hero__meta">
+          <div><strong>Self-Supported</strong>One rider, one bike</div>
+          <div><strong>7 Checkpoints</strong>Historic Europe</div>
+          <div><strong>To Be Announced</strong>Distance &amp; date</div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ THE CHALLENGE ============ -->
+    <section class="section section--dark" id="challenge">
+      <div class="container split">
+        <div class="reveal">
+          <p class="eyebrow">The Challenge</p>
+          <h2>Not a race. A journey.</h2>
+          <p class="lede">
+            Ride Beyond Borders is a self-supported ultra-cycling challenge across Europe.
+            There is no prize money and no podium — the reward is the ride itself: the
+            distance, the doubts, the dawn starts, and the people you meet along the way.
+          </p>
+          <p class="lede">
+            The route deliberately connects places that tell the story of Europe — of war
+            and reconciliation, of borders opened and institutions built. Around 70% of
+            this journey is ultra-cycling and adventure. The other 30% is history you
+            ride through, not read about.
+          </p>
+        </div>
+        <ul class="pillars reveal">
+          <li><span class="num">01</span><span><strong>Self-supported.</strong> You organise your own sleep, food, repairs and navigation. No follow cars, no luggage service.</span></li>
+          <li><span class="num">02</span><span><strong>Personal challenge.</strong> Your only benchmark is yourself. Finishers are celebrated, not ranked.</span></li>
+          <li><span class="num">03</span><span><strong>Shared journey.</strong> A community of riders who started as strangers and finish as friends — before, during and after the ride.</span></li>
+          <li><span class="num">04</span><span><strong>More than kilometres.</strong> Every checkpoint is a place where European history happened. The route is the story.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ THE ROUTE ============ -->
+    <section class="section section--blue" id="route">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">The Route</p>
+          <h2>Münster → Europe → Münster</h2>
+          <p class="lede">
+            The planned route starts on Münster's Schlossplatz and returns to the city's
+            Historic Town Hall, where the Peace of Westphalia was signed in 1648. In between:
+            Brussels, Schengen, Verdun, Strasbourg and the Völklinger Hütte.
+            The final route — with a fixed GPX track and mandatory checkpoints — is still
+            being developed.
+          </p>
+          <p class="tba">Total distance &amp; elevation: To Be Announced</p>
+        </div>
+
+        <div class="route-layout reveal">
+          <div class="map-frame">
+            <svg id="route-map-svg" viewBox="0 0 1000 780" role="group" aria-label="Stylised map of the route through Belgium, Luxembourg, France and Germany">
+              <g aria-hidden="true">
+                <path class="route-land" d="M430 60 L500 40 L560 70 L545 130 L600 150 L660 120 L760 140 L830 220 L820 330 L780 420 L800 520 L760 600 L660 640 L560 610 L500 560 L430 540 L370 470 L350 380 L320 300 L360 220 L400 160 Z"/>
+                <path class="route-land" d="M300 120 L340 100 L360 160 L340 220 L300 240 L280 180 Z"/>
+                <path class="route-land" d="M620 20 L760 10 L800 80 L740 120 L680 90 L640 60 Z"/>
+              </g>
+              <g id="route-markers"></g>
+            </svg>
+          </div>
+          <aside class="map-panel" id="route-panel" aria-live="polite">
+            <noscript>
+              <p>Enable JavaScript to explore the interactive route map. The checkpoints are:
+              Münster (start), Brussels, Schengen, Verdun, Strasbourg, Völklinger Hütte and
+              Münster (finish, Historic Town Hall).</p>
+            </noscript>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLACES THAT TELL A STORY ============ -->
+    <section class="section" id="places">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">Places That Tell a Story</p>
+          <h2>Checkpoints with history</h2>
+          <p class="lede">
+            Every checkpoint is a place where Europe changed course. The photographs below
+            are placeholders — they will be replaced with images from the route reconnaissance.
+          </p>
+        </div>
+        <div class="checkpoints" id="checkpoint-gallery"></div>
+      </div>
+    </section>
+
+    <!-- ============ THE SPIRIT ============ -->
+    <section class="section section--dark" id="spirit">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">The Spirit</p>
+          <h2>United by the Journey</h2>
+          <p class="lede">
+            Ultra-cycling looks like a solo sport. It never is. Everyone who has ridden
+            through a second night knows it: the community carries you as much as your legs do.
+          </p>
+        </div>
+        <div class="prose-grid">
+          <article class="prose-card reveal">
+            <h3>Community</h3>
+            <p>A crew of riders, volunteers and locals who share the same roads and the same stories. Trackleaders cheering in the middle of the night, shared bakery stops, finish-line hugs.</p>
+          </article>
+          <article class="prose-card reveal">
+            <h3>Adventure</h3>
+            <p>Unknown roads, changing weather, a route that does not care about your plan. Self-supported riding is problem-solving at 25 km/h — and that is exactly the point.</p>
+          </article>
+          <article class="prose-card reveal">
+            <h3>Personal Limits</h3>
+            <p>No rankings, no prizes. The only record that matters is the one you set for yourself — and the version of you that crosses the finish line in Münster.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>Do I need ultra-cycling experience to take part?</summary>
+            <p>No — but you should be comfortable spending long days in the saddle and solving problems on your own. The challenge is self-supported: navigation, sleep strategy and repairs are all on you. A detailed Rider Manual will help you prepare.</p>
+          </details>
+          <details>
+            <summary>What does "self-supported" mean exactly?</summary>
+            <p>Once the ride starts, no outside assistance: you buy your own food, find your own sleep, fix your own bike. Drafting, private lodgings arranged by friends and resupply by supporters are not allowed. Full rules will be published in the Rider Manual.</p>
+          </details>
+          <details>
+            <summary>When and where does the event take place?</summary>
+            <p>The event is still in the planning phase. Start and finish will be in Münster, Germany; the exact date, total distance and elevation gain will be announced once the final route is fixed.</p>
+          </details>
+          <details>
+            <summary>How much does registration cost?</summary>
+            <p>Participation fees have not been set yet. Registration details and fees will be published on the Registration page as soon as they are confirmed.</p>
+          </details>
+          <details>
+            <summary>Will there be a GPX file of the route?</summary>
+            <p>Yes. The current preference is a fixed GPX route with mandatory checkpoints. The GPX download will be provided to registered riders once the route is final.</p>
+          </details>
+          <details>
+            <summary>Is live tracking mandatory?</summary>
+            <p>Live GPS tracking is planned for safety and so friends, family and the community can follow the ride. Final requirements will be part of the Rider Manual.</p>
+          </details>
+          <details>
+            <summary>What bike do I need?</summary>
+            <p>Any reliable road, gravel or endurance setup that can carry the distance and your luggage works. A recommended equipment list will be part of the Rider Manual.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOIN ============ -->
+    <section class="section section--blue join" id="join">
+      <div class="container">
+        <p class="eyebrow eyebrow--center">Join the Journey</p>
+        <h2>The road is calling. Will you answer?</h2>
+        <p class="lede">
+          Registration has not opened yet — the event is still in its planning phase.
+          Follow along and be there when the route goes live.
+        </p>
+        <a class="btn btn--primary" href="register.html">Join the Challenge</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand">Ride Beyond <span>Borders</span></p>
+          <p>Self-supported ultra-cycling through historic Europe.<br>Beyond Borders. United by the Journey.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#route">The Route</a></li>
+            <li><a href="#challenge">The Challenge</a></li>
+            <li><a href="rider-manual.html">Rider Manual</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__legal">
+        <p>© Ride Beyond Borders — pre-launch concept. Name, route and dates are provisional.</p>
+        <p>Imprint &amp; privacy policy: coming soon.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/route-map.js"></script>
+</body>
+</html>

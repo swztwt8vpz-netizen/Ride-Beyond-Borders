@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder image for 04 VERDUN">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#5a2a2a"/>
+      <stop offset="1" stop-color="#202020"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <circle cx="600" cy="260" r="90" fill="#f2eee8" opacity="0.55"/>
+  <path d="M0 640 L180 520 L340 620 L520 480 L700 620 L800 560 L800 1000 L0 1000 Z" fill="#202020" opacity="0.45"/>
+  <path d="M0 760 L200 680 L430 770 L640 700 L800 760 L800 1000 L0 1000 Z" fill="#202020" opacity="0.7"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="400" y="905" fill="#f2eee8" opacity="0.9" font-size="24" letter-spacing="4" font-weight="bold">04 VERDUN</text>
+    <text x="400" y="945" fill="#f2eee8" opacity="0.6" font-size="16" letter-spacing="3">PLACEHOLDER PHOTOGRAPH</text>
+  </g>
+</svg>
