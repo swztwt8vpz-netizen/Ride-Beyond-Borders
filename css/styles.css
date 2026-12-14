@@ -835,9 +835,11 @@ a:hover { color: var(--coral); }
   margin-top: var(--space-sm);
 }
 
-/* Embedded Brevo form (sib-*) restyled to match the site.
-   Brevo's generated inline styles are overridden with !important
-   so the markup can stay byte-identical to what Brevo generates. */
+/* Embedded Brevo form (sib-*) — light card theme.
+   Brevo renders its form on white; we lean into that: white card,
+   anthracite text, coral accents. Brevo's inline styles are
+   overridden with !important so the markup stays byte-identical
+   to what Brevo generates. */
 
 .brevo-embed {
   max-width: 560px;
@@ -851,10 +853,11 @@ a:hover { color: var(--coral); }
 
 .brevo-embed .sib-container {
   max-width: 100% !important;
-  background: rgba(242, 238, 232, 0.12) !important;
-  border: 1px solid rgba(242, 238, 232, 0.4) !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(32, 32, 32, 0.14) !important;
   border-radius: var(--radius) !important;
   padding: 1.5rem 1.25rem !important;
+  box-shadow: 0 4px 18px rgba(32, 32, 32, 0.18);
 }
 
 .brevo-embed .sib-form-message-panel {
@@ -864,7 +867,7 @@ a:hover { color: var(--coral); }
 }
 
 .brevo-embed .entry__label {
-  color: var(--cream) !important;
+  color: var(--anthracite) !important;
   font-family: var(--font-display) !important;
   font-size: 0.85rem !important;
   letter-spacing: 0.1em;
@@ -872,16 +875,16 @@ a:hover { color: var(--coral); }
 }
 
 .brevo-embed .entry__field input {
-  background: rgba(242, 238, 232, 0.2) !important;
-  border: 1.5px solid rgba(242, 238, 232, 0.7) !important;
+  background: #ffffff !important;
+  border: 1.5px solid rgba(32, 32, 32, 0.4) !important;
   border-radius: 999px !important;
-  color: var(--cream) !important;
+  color: var(--anthracite) !important;
   font: inherit !important;
   padding: 0.9rem 1.3rem !important;
 }
 
 .brevo-embed .entry__field input::placeholder {
-  color: rgba(242, 238, 232, 0.75) !important;
+  color: rgba(32, 32, 32, 0.55) !important;
 }
 
 .brevo-embed .entry__field input:focus {
@@ -895,12 +898,12 @@ a:hover { color: var(--coral); }
 }
 
 .brevo-embed .entry__specification {
-  color: rgba(242, 238, 232, 0.92) !important;
+  color: rgba(32, 32, 32, 0.72) !important;
   margin-top: 0.4rem !important;
 }
 
 .brevo-embed .sib-optin span p {
-  color: var(--cream) !important;
+  color: var(--anthracite) !important;
   font-family: var(--font-body) !important;
 }
 
@@ -924,12 +927,12 @@ a:hover { color: var(--coral); }
 }
 
 .brevo-embed .sib-form__declaration p {
-  color: rgba(242, 238, 232, 0.85) !important;
+  color: rgba(32, 32, 32, 0.78) !important;
   text-align: left !important;
 }
 
 .brevo-embed .sib-form__declaration a {
-  color: rgba(242, 238, 232, 0.95) !important;
+  color: var(--eu-blue) !important;
   text-decoration: underline !important;
 }
 
