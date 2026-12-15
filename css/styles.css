@@ -760,6 +760,16 @@ a:hover { color: var(--coral); }
 
 .profile-dot.is-flag { fill: var(--coral); }
 
+.profile-pin {
+  stroke: rgba(255, 99, 62, 0.35);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.6s;
+}
+
+.route-profile.is-visible .profile-pin { opacity: 1; }
+
 .profile-label {
   font-family: var(--font-hand);
   font-style: italic;
@@ -769,6 +779,16 @@ a:hover { color: var(--coral); }
   fill: var(--muted-light);
   text-anchor: middle;
   text-transform: uppercase;
+}
+
+.profile-label__meta {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  fill: var(--coral);
+  text-transform: none;
 }
 
 .profile-baseline {
