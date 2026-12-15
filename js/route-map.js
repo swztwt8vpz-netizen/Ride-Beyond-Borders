@@ -32,7 +32,7 @@
       startSuffix: "Start",
       finishSuffix: "Finish",
       profileTitle: "Route profile",
-      profileNote: "Real profile of the draft route: 1,360 km, about 3,300 m of climbing",
+      profileNote: "Real profile of the draft route: 1,360 km, about 10,000 m of climbing, top at about 540 m",
       mapFallback: "The interactive map could not be loaded. The checkpoints are: Münster (start), Brussels, Schengen, Verdun, Strasbourg, Völklinger Hütte and Münster (finish, Historic Town Hall)."
     },
     de: {
@@ -49,7 +49,7 @@
       startSuffix: "Start",
       finishSuffix: "Ziel",
       profileTitle: "Streckenprofil",
-      profileNote: "Echtes Profil der Entwurfs-Route: 1.360 km, rund 3.300 Höhenmeter",
+      profileNote: "Echtes Profil der Entwurfs-Route: 1.360 km, rund 10.000 Höhenmeter, höchster Punkt rund 540 m",
       mapFallback: "Die interaktive Karte konnte nicht geladen werden. Die Checkpoints sind: Münster (Start), Brüssel, Schengen, Verdun, Straßburg, Völklinger Hütte und Münster (Ziel, Historisches Rathaus)."
     }
   }[LANG];
@@ -60,7 +60,7 @@
      in the same order as the POINTS array above. */
   var ROUTE_PROFILE = {
     totalKm: 1360.6,
-    totalGain: 3292,
+    totalGain: 10000,
     points: [
       [0.0,59],[0.82,59],[2.11,59],[3.37,59],
       [4.9,61],[6.34,64],[8.96,65],[10.88,66],
@@ -681,10 +681,10 @@
   if (profileHost && document.createElementNS) {
     var NS = "http://www.w3.org/2000/svg";
     var W = 1000;
-    var H = 300;
+    var H = 320;
     var PAD_X = 26;
     var PAD_TOP = 64;
-    var PAD_BOTTOM = 34;
+    var PAD_BOTTOM = 56;
 
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -776,7 +776,8 @@
       label.setAttribute("class", "profile-label");
       label.setAttribute("x", x.toFixed(1));
       label.style.textAnchor = idx === 0 ? "start" : idx === ROUTE_PROFILE.cps.length - 1 ? "end" : "middle";
-      label.setAttribute("y", "18");
+      var labelY = idx % 2 === 0 ? 18 : baseline + 20;
+      label.setAttribute("y", String(labelY));
       var title = document.createElementNS(NS, "tspan");
       title.setAttribute("x", x.toFixed(1));
       title.textContent = p.role === "cp" ? p.num + " · " + p.name[LANG] : flagFor(p).toUpperCase();
@@ -784,7 +785,7 @@
       meta.setAttribute("x", x.toFixed(1));
       meta.setAttribute("dy", "14");
       meta.setAttribute("class", "profile-label__meta");
-      meta.textContent = Math.round(cp.km) + " km · " + cp.ele + " m";
+      meta.textContent = Math.round(cp.km) + " km";
       label.appendChild(title);
       label.appendChild(meta);
       svg.appendChild(label);
