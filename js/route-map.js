@@ -32,7 +32,7 @@
       startSuffix: "Start",
       finishSuffix: "Finish",
       profileTitle: "Route profile",
-      profileNote: "Real profile of the draft route: 1,360 km, about 10,300 m of climbing",
+      profileNote: "Real profile of the draft route: 1,360 km, about 10,000 m of climbing, top at about 540 m",
       mapFallback: "The interactive map could not be loaded. The checkpoints are: Münster (start), Brussels, Schengen, Verdun, Strasbourg, Völklinger Hütte and Münster (finish, Historic Town Hall)."
     },
     de: {
@@ -49,7 +49,7 @@
       startSuffix: "Start",
       finishSuffix: "Ziel",
       profileTitle: "Streckenprofil",
-      profileNote: "Echtes Profil der Entwurfs-Route: 1.360 km, rund 10.300 Höhenmeter",
+      profileNote: "Echtes Profil der Entwurfs-Route: 1.360 km, rund 10.000 Höhenmeter, höchster Punkt rund 540 m",
       mapFallback: "Die interaktive Karte konnte nicht geladen werden. Die Checkpoints sind: Münster (Start), Brüssel, Schengen, Verdun, Straßburg, Völklinger Hütte und Münster (Ziel, Historisches Rathaus)."
     }
   }[LANG];
@@ -60,7 +60,7 @@
      in the same order as the POINTS array above. */
   var ROUTE_PROFILE = {
     totalKm: 1360.6,
-    totalGain: 10300,
+    totalGain: 10000,
     points: [
       [0.0,59],[0.82,59],[2.11,59],[3.37,59],
       [4.9,61],[6.34,64],[8.96,65],[10.88,66],
@@ -785,7 +785,7 @@
       meta.setAttribute("x", x.toFixed(1));
       meta.setAttribute("dy", "14");
       meta.setAttribute("class", "profile-label__meta");
-      meta.textContent = Math.round(cp.km) + " km · " + cp.ele + " m";
+      meta.textContent = Math.round(cp.km) + " km";
       label.appendChild(title);
       label.appendChild(meta);
       svg.appendChild(label);
