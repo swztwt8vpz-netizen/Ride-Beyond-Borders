@@ -65,7 +65,7 @@
       name: { en: "Münster", de: "Münster" },
       subtitle: { en: "The Start — Schlossplatz", de: "Der Start — Schlossplatz" },
       country: { en: "Germany", de: "Deutschland" },
-      lat: 51.9606, lng: 7.6096,
+      lat: 51.963499, lng: 7.615639,
       elev: 60,
       image: "assets/checkpoints/cp-01.svg",
       hook: {
@@ -82,7 +82,7 @@
       name: { en: "Brussels", de: "Brüssel" },
       subtitle: { en: "Heart of Europe", de: "Herz Europas" },
       country: { en: "Belgium", de: "Belgien" },
-      lat: 50.8467, lng: 4.3525,
+      lat: 50.839776, lng: 4.376261,
       elev: 110,
       image: "assets/checkpoints/cp-02.svg",
       hook: {
@@ -99,7 +99,7 @@
       name: { en: "Schengen", de: "Schengen" },
       subtitle: { en: "Where Borders Opened", de: "Wo Grenzen sich öffneten" },
       country: { en: "Luxembourg", de: "Luxemburg" },
-      lat: 49.4714, lng: 6.3628,
+      lat: 49.471072, lng: 6.366738,
       elev: 150,
       image: "assets/checkpoints/cp-03.svg",
       hook: {
@@ -116,7 +116,7 @@
       name: { en: "Verdun", de: "Verdun" },
       subtitle: { en: "Memory of the Great War", de: "Erinnerung an den Ersten Weltkrieg" },
       country: { en: "France", de: "Frankreich" },
-      lat: 49.1592, lng: 5.3833,
+      lat: 49.206817, lng: 5.426588,
       elev: 220,
       image: "assets/checkpoints/cp-04.svg",
       hook: {
@@ -133,7 +133,7 @@
       name: { en: "Strasbourg", de: "Straßburg" },
       subtitle: { en: "Seat of the Parliament", de: "Sitz des Parlaments" },
       country: { en: "France", de: "Frankreich" },
-      lat: 48.5734, lng: 7.7521,
+      lat: 48.598847, lng: 7.767853,
       elev: 140,
       image: "assets/checkpoints/cp-05.svg",
       hook: {
@@ -150,7 +150,7 @@
       name: { en: "Völklinger Hütte", de: "Völklinger Hütte" },
       subtitle: { en: "Iron & Industry", de: "Eisen & Industrie" },
       country: { en: "Germany", de: "Deutschland" },
-      lat: 49.2389, lng: 6.8436,
+      lat: 49.247248, lng: 6.843088,
       elev: 180,
       image: "assets/checkpoints/cp-06.svg",
       hook: {
@@ -167,7 +167,7 @@
       name: { en: "Münster", de: "Münster" },
       subtitle: { en: "The Finish — Historic Town Hall", de: "Das Ziel — Historisches Rathaus" },
       country: { en: "Germany", de: "Deutschland" },
-      lat: 51.9614, lng: 7.6286,
+      lat: 51.961592, lng: 7.628189,
       elev: 60,
       image: "assets/checkpoints/cp-07.svg",
       hook: {
@@ -442,7 +442,7 @@
     (function loadGpx() {
       if (gpxRequested) return;
       gpxRequested = true;
-      fetch(PATH_PREFIX + "assets/route.gpx?v=1")
+      fetch(PATH_PREFIX + "assets/route.gpx?v=2")
         .then(function (res) {
           return res.ok ? res.text() : Promise.reject(new Error("http " + res.status));
         })
