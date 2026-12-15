@@ -360,19 +360,24 @@
     var DRAW_SECONDS = 16;
 
     function startPath(latlngs) {
+      var lineRenderer = L.canvas({ padding: 0.3 });
+
       L.polyline(latlngs, {
-        className: "route-line-live",
+        renderer: lineRenderer,
         color: "#FF633E",
         weight: 3,
         opacity: 0.5,
+        dashArray: "7 9",
         lineCap: "round",
         lineJoin: "round"
       }).addTo(map);
 
-      var trailGlow = L.polyline([], {
+      var trailGlow = L.polyline([latlngs[0], latlngs[1] || latlngs[0]], {
+        renderer: lineRenderer,
         color: "#FF633E", weight: 12, opacity: 0.22, lineCap: "round", lineJoin: "round"
       }).addTo(map);
-      var trail = L.polyline([], {
+      var trail = L.polyline([latlngs[0], latlngs[1] || latlngs[0]], {
+        renderer: lineRenderer,
         color: "#FF633E", weight: 5, opacity: 0.95, lineCap: "round", lineJoin: "round"
       }).addTo(map);
 
