@@ -65,7 +65,7 @@
       name: { en: "Münster", de: "Münster" },
       subtitle: { en: "The Start — Schlossplatz", de: "Der Start — Schlossplatz" },
       country: { en: "Germany", de: "Deutschland" },
-      lat: 51.9606, lng: 7.6096,
+      lat: 51.963499, lng: 7.615639,
       elev: 60,
       image: "assets/checkpoints/cp-01.svg",
       hook: {
@@ -82,7 +82,7 @@
       name: { en: "Brussels", de: "Brüssel" },
       subtitle: { en: "Heart of Europe", de: "Herz Europas" },
       country: { en: "Belgium", de: "Belgien" },
-      lat: 50.8467, lng: 4.3525,
+      lat: 50.839776, lng: 4.376261,
       elev: 110,
       image: "assets/checkpoints/cp-02.svg",
       hook: {
@@ -99,7 +99,7 @@
       name: { en: "Schengen", de: "Schengen" },
       subtitle: { en: "Where Borders Opened", de: "Wo Grenzen sich öffneten" },
       country: { en: "Luxembourg", de: "Luxemburg" },
-      lat: 49.4714, lng: 6.3628,
+      lat: 49.471072, lng: 6.366738,
       elev: 150,
       image: "assets/checkpoints/cp-03.svg",
       hook: {
@@ -116,7 +116,7 @@
       name: { en: "Verdun", de: "Verdun" },
       subtitle: { en: "Memory of the Great War", de: "Erinnerung an den Ersten Weltkrieg" },
       country: { en: "France", de: "Frankreich" },
-      lat: 49.1592, lng: 5.3833,
+      lat: 49.206817, lng: 5.426588,
       elev: 220,
       image: "assets/checkpoints/cp-04.svg",
       hook: {
@@ -133,7 +133,7 @@
       name: { en: "Strasbourg", de: "Straßburg" },
       subtitle: { en: "Seat of the Parliament", de: "Sitz des Parlaments" },
       country: { en: "France", de: "Frankreich" },
-      lat: 48.5734, lng: 7.7521,
+      lat: 48.598847, lng: 7.767853,
       elev: 140,
       image: "assets/checkpoints/cp-05.svg",
       hook: {
@@ -150,7 +150,7 @@
       name: { en: "Völklinger Hütte", de: "Völklinger Hütte" },
       subtitle: { en: "Iron & Industry", de: "Eisen & Industrie" },
       country: { en: "Germany", de: "Deutschland" },
-      lat: 49.2389, lng: 6.8436,
+      lat: 49.247248, lng: 6.843088,
       elev: 180,
       image: "assets/checkpoints/cp-06.svg",
       hook: {
@@ -167,7 +167,7 @@
       name: { en: "Münster", de: "Münster" },
       subtitle: { en: "The Finish — Historic Town Hall", de: "Das Ziel — Historisches Rathaus" },
       country: { en: "Germany", de: "Deutschland" },
-      lat: 51.9614, lng: 7.6286,
+      lat: 51.961592, lng: 7.628189,
       elev: 60,
       image: "assets/checkpoints/cp-07.svg",
       hook: {
@@ -238,6 +238,7 @@
       zoomSnap: 0.25,
       attributionControl: true
     });
+    map.attributionControl.setPrefix(false);
     mapHost.classList.add("rbb-map");
 
     L.tileLayer("https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png", {
@@ -249,26 +250,6 @@
 
     var bounds = L.latLngBounds(POINTS.map(function (p) { return [p.lat, p.lng]; }));
     map.fitBounds(bounds, { padding: [42, 42] });
-
-    var baseLine = L.polyline(
-      POINTS.map(function (p) { return [p.lat, p.lng]; }),
-      {
-        className: "route-line-live",
-        color: "#FF633E",
-        weight: 3,
-        opacity: 0.5,
-        lineCap: "round",
-        lineJoin: "round"
-      }
-    ).addTo(map);
-
-    /* Traveled trail: solid glowing coral, grows behind the rider. */
-    var trailGlow = L.polyline([], {
-      color: "#FF633E", weight: 12, opacity: 0.22, lineCap: "round", lineJoin: "round"
-    }).addTo(map);
-    var trail = L.polyline([], {
-      color: "#FF633E", weight: 5, opacity: 0.95, lineCap: "round", lineJoin: "round"
-    }).addTo(map);
 
     POINTS.forEach(function (p) {
       var roleClass = p.role === "start" ? " is-start" : p.role === "finish" ? " is-finish" : "";
@@ -320,123 +301,158 @@
       zIndexOffset: 500
     }).addTo(map);
 
-    var segLens = [];
-    var totalLen = 0;
-    for (var i = 0; i < POINTS.length - 1; i++) {
-      var a = map.project(L.latLng(POINTS[i].lat, POINTS[i].lng), 6);
-      var b = map.project(L.latLng(POINTS[i + 1].lat, POINTS[i + 1].lng), 6);
-      var len = Math.sqrt(Math.pow(b.x - a.x, 2) + Math.pow(b.y - a.y, 2));
-      segLens.push(len);
-      totalLen += len;
+    /* Route path: loaded from the rough GPX track, with a
+       straight-line fallback between the checkpoints. */
+    var fallbackLatLngs = POINTS.map(function (p) { return [p.lat, p.lng]; });
+
+    function measurePath(latlngs) {
+      var lens = [];
+      var total = 0;
+      for (var i = 0; i < latlngs.length - 1; i++) {
+        var a = map.project(L.latLng(latlngs[i][0], latlngs[i][1]), 6);
+        var b = map.project(L.latLng(latlngs[i + 1][0], latlngs[i + 1][1]), 6);
+        var len = Math.sqrt(Math.pow(b.x - a.x, 2) + Math.pow(b.y - a.y, 2));
+        lens.push(len);
+        total += len;
+      }
+      return { lens: lens, total: total };
     }
 
-    function segmentAt(t) {
-      var target = t * totalLen;
+    function pointAt(latlngs, lens, total, lenTarget) {
+      var target = Math.max(0, Math.min(total, lenTarget));
       var acc = 0;
-      for (var j = 0; j < segLens.length; j++) {
-        if (target <= acc + segLens[j] || j === segLens.length - 1) {
-          var local = segLens[j] ? (target - acc) / segLens[j] : 0;
-          local = Math.max(0, Math.min(1, local));
-          return { j: j, local: local };
+      for (var j = 0; j < lens.length; j++) {
+        if (target <= acc + lens[j] || j === lens.length - 1) {
+          var local = lens[j] ? (target - acc) / lens[j] : 0;
+          return {
+            lat: latlngs[j][0] + (latlngs[j + 1][0] - latlngs[j][0]) * local,
+            lng: latlngs[j][1] + (latlngs[j + 1][1] - latlngs[j][1]) * local
+          };
         }
-        acc += segLens[j];
+        acc += lens[j];
       }
-      return { j: 0, local: 0 };
+      var last = latlngs[latlngs.length - 1];
+      return { lat: last[0], lng: last[1] };
     }
 
-    function pointAt(t) {
-      var seg = segmentAt(t);
-      return {
-        lat: POINTS[seg.j].lat + (POINTS[seg.j + 1].lat - POINTS[seg.j].lat) * seg.local,
-        lng: POINTS[seg.j].lng + (POINTS[seg.j + 1].lng - POINTS[seg.j].lng) * seg.local
-      };
-    }
-
-    function trailLatLngs(t) {
-      var seg = segmentAt(t);
+    function trailLatLngs(latlngs, lens, total, lenTarget) {
+      var target = Math.max(0, Math.min(total, lenTarget));
+      var acc = 0;
       var pts = [];
-      for (var m = 0; m <= seg.j; m++) {
-        pts.push([POINTS[m].lat, POINTS[m].lng]);
+      for (var j = 0; j < lens.length; j++) {
+        if (target <= acc + lens[j] || j === lens.length - 1) {
+          var local = lens[j] ? (target - acc) / lens[j] : 0;
+          for (var m = 0; m <= j; m++) pts.push(latlngs[m]);
+          pts.push([
+            latlngs[j][0] + (latlngs[j + 1][0] - latlngs[j][0]) * local,
+            latlngs[j][1] + (latlngs[j + 1][1] - latlngs[j][1]) * local
+          ]);
+          return pts;
+        }
+        acc += lens[j];
       }
-      pts.push([
-        POINTS[seg.j].lat + (POINTS[seg.j + 1].lat - POINTS[seg.j].lat) * seg.local,
-        POINTS[seg.j].lng + (POINTS[seg.j + 1].lng - POINTS[seg.j].lng) * seg.local
-      ]);
       return pts;
     }
 
-    /* Self-drawing route: the trail draws itself once, pausing
-       briefly at every checkpoint, with the rider dot at the tip. */
-    var SEGMENT_SECONDS = 1.6;
-    var PAUSE_SECONDS = 0.9;
-    var timeline = [];
-    var accLen = 0;
-    var tCursor = 0;
-    for (var j = 0; j < segLens.length; j++) {
-      timeline.push({ type: "move", j: j, acc: accLen, start: tCursor, end: tCursor + SEGMENT_SECONDS });
-      tCursor += SEGMENT_SECONDS;
-      accLen += segLens[j];
-      timeline.push({ type: "pause", j: j, acc: accLen, start: tCursor, end: tCursor + PAUSE_SECONDS });
-      tCursor += PAUSE_SECONDS;
-    }
-    var DRAW_TOTAL = tCursor;
+    /* Self-drawing route: the rider rides the GPX track once,
+       from the moment the map scrolls into view, and stops at
+       the finish so the rough course stays visible. */
+    var DRAW_SECONDS = 16;
 
-    var started = false;
-    var done = false;
-    var drawT = 0;
-    var lastTs = null;
+    function startPath(latlngs) {
+      L.polyline(latlngs, {
+        className: "route-line-live",
+        color: "#FF633E",
+        weight: 3,
+        opacity: 0.5,
+        lineCap: "round",
+        lineJoin: "round"
+      }).addTo(map);
 
-    function applyProgress(lenTarget) {
-      var t = lenTarget / totalLen;
-      var pos = pointAt(t);
-      rider.setLatLng([pos.lat, pos.lng]);
-      var tLatLngs = trailLatLngs(t);
-      trail.setLatLngs(tLatLngs);
-      trailGlow.setLatLngs(tLatLngs);
-    }
+      var trailGlow = L.polyline([], {
+        color: "#FF633E", weight: 12, opacity: 0.22, lineCap: "round", lineJoin: "round"
+      }).addTo(map);
+      var trail = L.polyline([], {
+        color: "#FF633E", weight: 5, opacity: 0.95, lineCap: "round", lineJoin: "round"
+      }).addTo(map);
 
-    function drawState(ts) {
-      requestAnimationFrame(drawState);
-      if (done || !started) { lastTs = null; return; }
-      if (!inView || document.hidden) { lastTs = null; return; }
-      if (lastTs === null) { lastTs = ts; return; }
-      var dt = (ts - lastTs) / 1000;
-      lastTs = ts;
-      drawT += dt;
+      var measured = measurePath(latlngs);
+      var lens = measured.lens;
+      var totalLen = measured.total || 1;
 
-      for (var i = 0; i < timeline.length; i++) {
-        var ph = timeline[i];
-        if (drawT >= ph.start && drawT < ph.end) {
-          if (ph.type === "move") {
-            var local = (drawT - ph.start) / (ph.end - ph.start);
-            applyProgress(ph.acc + local * segLens[ph.j]);
-          } else {
-            applyProgress(ph.acc);
-          }
-          return;
-        }
+      var started = false;
+      var inView = false;
+      var done = false;
+      var drawT = 0;
+      var lastTs = null;
+
+      function applyProgress(lenTarget) {
+        var pos = pointAt(latlngs, lens, totalLen, lenTarget);
+        rider.setLatLng([pos.lat, pos.lng]);
+        var tLatLngs = trailLatLngs(latlngs, lens, totalLen, lenTarget);
+        trail.setLatLngs(tLatLngs);
+        trailGlow.setLatLngs(tLatLngs);
       }
-      applyProgress(totalLen);
-      done = true;
-    }
-    requestAnimationFrame(drawState);
 
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          inView = entry.isIntersecting;
-          if (inView && !started) {
-            started = true;
-            drawT = -0.4;
-          }
-        });
-      }, { threshold: 0.25 }).observe(mapHost);
-    } else {
-      started = true;
-      inView = true;
+      function drawState(ts) {
+        if (!done) requestAnimationFrame(drawState);
+        if (!started || done) { lastTs = null; return; }
+        if (!inView || document.hidden) { lastTs = null; return; }
+        if (lastTs === null) { lastTs = ts; return; }
+        var dt = (ts - lastTs) / 1000;
+        lastTs = ts;
+        drawT += dt;
+        var t = Math.min(1, drawT / DRAW_SECONDS);
+        var eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        applyProgress(eased * totalLen);
+        if (t >= 1) done = true;
+      }
+      requestAnimationFrame(drawState);
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            inView = entry.isIntersecting;
+            if (inView && !started) {
+              started = true;
+              drawT = -0.4;
+            }
+          });
+        }, { threshold: 0.25 }).observe(mapHost);
+      } else {
+        started = true;
+        inView = true;
+      }
     }
 
-    if (panel) activate(POINTS[0]);
+    function parseGpx(xml) {
+      var doc = new DOMParser().parseFromString(xml, "application/xml");
+      var nodes = doc.getElementsByTagName("trkpt");
+      var latlngs = [];
+      for (var i = 0; i < nodes.length; i++) {
+        latlngs.push([
+          parseFloat(nodes[i].getAttribute("lat")),
+          parseFloat(nodes[i].getAttribute("lon"))
+        ]);
+      }
+      return latlngs.length > 1 ? latlngs : null;
+    }
+
+    var gpxRequested = false;
+    (function loadGpx() {
+      if (gpxRequested) return;
+      gpxRequested = true;
+      fetch(PATH_PREFIX + "assets/route.gpx?v=2")
+        .then(function (res) {
+          return res.ok ? res.text() : Promise.reject(new Error("http " + res.status));
+        })
+        .then(function (text) {
+          var latlngs = parseGpx(text);
+          startPath(latlngs || fallbackLatLngs);
+        })
+        .catch(function () { startPath(fallbackLatLngs); });
+    })();
+
   }
 
   if (mapHost) {
